@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change impact</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <h1>Change impact</h1>
+  <p class="tag">Synthetic data, this computer only</p>
+  <nav role="tablist" aria-label="Views">
+    <button role="tab" id="tab-impact" aria-controls="panel-impact" aria-selected="true">Impact</button>
+    <button role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">History</button>
+    <button role="tab" id="tab-identity" aria-controls="panel-identity" aria-selected="false" tabindex="-1">Identity review</button>
+    <button role="tab" id="tab-strategies" aria-controls="panel-strategies" aria-selected="false" tabindex="-1">Strategies</button>
+  </nav>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+
+<main id="main" tabindex="-1">
+<section role="tabpanel" id="panel-impact" aria-labelledby="tab-impact">
+  <div class="step">
+    <div>
+      <p class="label">Next change</p>
+      <h2 id="next-title">Loading</h2>
+    </div>
+    <label>Strategy <select id="strategy"></select></label>
+    <button id="preview">Preview</button>
+    <button id="apply" class="main">Apply</button>
+    <button id="reset">Start over</button>
+  </div>
+  <div id="outcome" hidden></div>
+
+  <div class="compare" id="assemblies" aria-label="Revision difference and both assemblies"></div>
+
+  <div class="filters">
+    <label>Status <select id="filter-status">
+      <option value="">All</option><option>OUTDATED</option><option>NEEDS REVIEW</option>
+      <option>STILL VALID</option></select></label>
+    <label>Source <select id="filter-source">
+      <option value="">All</option><option>engineering</option><option>manufacturing</option>
+      <option>registry</option></select></label>
+    <label>Search <input id="filter-text" type="search" size="14"></label>
+    <label id="viewer-box" hidden>Access <select id="viewer"></select></label>
+    <span class="exports">Export <a id="export-csv" download="records.csv">CSV</a>
+      <a id="export-json" download="records.json">JSON</a>
+      <a id="export-html" download="records.html">HTML</a></span>
+  </div>
+
+  <div class="columns">
+    <div class="list">
+      <h3 id="list-title">Records</h3>
+      <ul id="records" aria-labelledby="list-title"></ul>
+    </div>
+    <div class="map">
+      <div class="map-tools">
+        <h3>Neighborhood</h3>
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+        <button id="zoom-out" aria-label="Zoom out">-</button>
+        <button id="fit">Fit</button>
+        <button id="expand">Open neighbors</button>
+      </div>
+      <svg id="graph" role="group" aria-label="Dependency graph. Arrow keys move between records, Enter selects."></svg>
+      <p class="hint">Drag to pan, scroll to zoom. Arrows point from a cause to what relies on it. A dashed line is pinned to one revision.</p>
+    </div>
+    <article id="detail" aria-live="polite"></article>
+  </div>
+</section>
+
+<section role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden>
+  <h2>What was true, and what was known</h2>
+  <div class="filters">
+    <label>In force on <input type="date" id="as-of"></label>
+    <label>Known by <input type="date" id="known"></label>
+    <button id="show-past" class="main">Show</button>
+  </div>
+  <div id="past"></div>
+  <h3>One record over time</h3>
+  <label>Record <select id="history-record"></select></label>
+  <div id="timeline"></div>
+</section>
+
+<section role="tabpanel" id="panel-identity" aria-labelledby="tab-identity" hidden>
+  <h2>Which record is meant?</h2>
+  <p>Similar names are only hints. Nothing is matched until a person decides and says why.</p>
+  <div id="questions"></div>
+  <h3>Decision history</h3>
+  <div id="identity-history"></div>
+</section>
+
+<section role="tabpanel" id="panel-strategies" aria-labelledby="tab-strategies" hidden>
+  <h2>Six ways to recompute, one answer</h2>
+  <div id="measured"></div>
+  <h3>Strategy E, batch by batch</h3>
+  <div id="trace"></div>
+  <h3>Run all six on the next demo change</h3>
+  <p>This graph is tiny, so these times say nothing about speed. The point is the equal answers.</p>
+  <button id="compare">Run all six</button>
+  <div id="compared"></div>
+</section>
+</main>
+<script src="/graph.js"></script>
+<script src="/charts.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

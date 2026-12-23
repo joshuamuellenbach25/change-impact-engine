@@ -1,0 +1,18 @@
+{
+ "note": "Synthetic data. No real part, customer or company.",
+ "exported": "2026-01-05",
+ "rows": [
+  {"ID": "STANDARD-100", "KIND": "standard", "TITLE": "Release standard", "VERSION": "3", "STATUS": "ACTIVE",
+   "SINCE": "2025-01-15", "AUTHORITY": "CONTROLLING", "ACCESS": "public",
+   "VALUES": {"signatures": 2, "layout": "one column"}, "RELIES_ON": ""},
+  {"ID": "RELEASE-200", "KIND": "release_approval", "TITLE": "Bracket release approval", "VERSION": "1", "STATUS": "ACTIVE",
+   "SINCE": "2025-06-16", "AUTHORITY": "CONTROLLING", "ACCESS": "public", "VALUES": {"hole_spacing_mm": 40},
+   "RELIES_ON": "manufacturing:INSPECTION-020 @1 #hole_spacing_mm; registry:STANDARD-100 @3 #signatures !authority"},
+  {"ID": "PRICE-900", "KIND": "agreement", "TITLE": "Synthetic restricted agreement", "VERSION": "1", "STATUS": "ACTIVE",
+   "SINCE": "2025-06-16", "AUTHORITY": "CONTROLLING", "ACCESS": "restricted", "VALUES": {"terms": "synthetic"},
+   "RELIES_ON": ""},
+  {"ID": "QUOTE-300", "KIND": "approval", "TITLE": "Quote approval that rests on hidden evidence", "VERSION": "1", "STATUS": "ACTIVE",
+   "SINCE": "2025-06-20", "AUTHORITY": "CONTROLLING", "ACCESS": "public", "VALUES": {"valid_days": 90},
+   "RELIES_ON": "registry:PRICE-900 @1 #terms"}
+ ]
+}

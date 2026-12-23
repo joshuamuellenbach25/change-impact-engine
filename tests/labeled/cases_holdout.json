@@ -1,0 +1,5590 @@
+[
+ {
+  "id": "HOLD-001",
+  "title": "Flange hole pattern changes, seal flag does not",
+  "category": "field_change",
+  "why": "The pattern is a list whose first value changed, which is a different value. The leak test watches only the unchanged flag. The setup sheet inherits the pattern impact from the jig.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:FLANGE-20",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:FLANGE-20",
+      "revision": "A",
+      "properties": {
+       "hole_pattern": [
+        4,
+        90
+       ],
+       "sealed": true
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:JIG-20",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:JIG-20",
+      "revision": "A",
+      "properties": {
+       "hole_pattern": [
+        4,
+        90
+       ]
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:LEAK-20",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:LEAK-20",
+      "revision": "A",
+      "properties": {
+       "bar": 6
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:SETUP-20",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:SETUP-20",
+      "revision": "A",
+      "properties": {
+       "steps": 4
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:JIG-20",
+      "target_ref": "engineering:FLANGE-20",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "hole_pattern"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:LEAK-20",
+      "target_ref": "engineering:FLANGE-20",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "sealed"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:SETUP-20",
+      "target_ref": "manufacturing:JIG-20",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "hole_pattern"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "engineering:FLANGE-20",
+     "revision": "B",
+     "properties": {
+      "hole_pattern": [
+       6,
+       90
+      ],
+      "sealed": true
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:FLANGE-20": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:JIG-20": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "hole_pattern",
+      "engineering:FLANGE-20"
+     ]
+    ]
+   },
+   "manufacturing:LEAK-20": {
+    "status": 0,
+    "revision": "A",
+    "reasons": [
+     [
+      "REVISION_NOT_RELEVANT",
+      "H2",
+      "*",
+      "engineering:FLANGE-20"
+     ]
+    ]
+   },
+   "manufacturing:SETUP-20": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_OUTDATED",
+      "H3",
+      "hole_pattern",
+      "manufacturing:JIG-20"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:FLANGE-20",
+   "manufacturing:JIG-20",
+   "manufacturing:SETUP-20"
+  ]
+ },
+ {
+  "id": "HOLD-002",
+  "title": "Label edit and an added note",
+  "category": "field_filter",
+  "why": "The box watches depth, which kept its value, so it only gets a note and passes nothing on. The label sheet watches the changed label with a REVIEW link.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:LID-31",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:LID-31",
+      "revision": "A",
+      "properties": {
+       "depth_mm": 9,
+       "label": "v1"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:BOX-31",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:BOX-31",
+      "revision": "A",
+      "properties": {
+       "depth_mm": 60
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PACK-31",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PACK-31",
+      "revision": "A",
+      "properties": {
+       "qty": 12
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:LABEL-31",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:LABEL-31",
+      "revision": "A",
+      "properties": {
+       "dpi": 300
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:BOX-31",
+      "target_ref": "engineering:LID-31",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "depth_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:PACK-31",
+      "target_ref": "engineering:BOX-31",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:LABEL-31",
+      "target_ref": "engineering:LID-31",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "fields": [
+       "label"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "engineering:LID-31",
+     "revision": "B",
+     "properties": {
+      "depth_mm": 9,
+      "label": "v2",
+      "note": "new artwork"
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:LID-31": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:BOX-31": {
+    "status": 0,
+    "revision": "A",
+    "reasons": [
+     [
+      "REVISION_NOT_RELEVANT",
+      "H1",
+      "*",
+      "engineering:LID-31"
+     ]
+    ]
+   },
+   "manufacturing:PACK-31": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:LABEL-31": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H3",
+      "label",
+      "engineering:LID-31"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:LID-31",
+   "manufacturing:LABEL-31"
+  ]
+ },
+ {
+  "id": "HOLD-003",
+  "title": "Property removed under declared and undeclared links",
+  "category": "unknown_fields",
+  "why": "The mask property is gone in B. The undeclared link sees two different maps, the layer link sees no difference, and the mask link finds its field missing.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:BOARD-7",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:BOARD-7",
+      "revision": "A",
+      "properties": {
+       "layers": 4,
+       "mask": "green"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:TEST-7",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:TEST-7",
+      "revision": "A",
+      "properties": {
+       "volts": 5
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:STACK-7",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:STACK-7",
+      "revision": "A",
+      "properties": {
+       "press": 2
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:SCREEN-7",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:SCREEN-7",
+      "revision": "A",
+      "properties": {
+       "mesh": 77
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:TEST-7",
+      "target_ref": "engineering:BOARD-7",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:STACK-7",
+      "target_ref": "engineering:BOARD-7",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "layers"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:SCREEN-7",
+      "target_ref": "engineering:BOARD-7",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "mask"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "engineering:BOARD-7",
+     "revision": "B",
+     "properties": {
+      "layers": 4
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:BOARD-7": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:TEST-7": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UNKNOWN_FIELDS",
+      "H1",
+      "*",
+      "engineering:BOARD-7"
+     ]
+    ]
+   },
+   "manufacturing:STACK-7": {
+    "status": 0,
+    "revision": "A",
+    "reasons": [
+     [
+      "REVISION_NOT_RELEVANT",
+      "H2",
+      "*",
+      "engineering:BOARD-7"
+     ]
+    ]
+   },
+   "manufacturing:SCREEN-7": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_MISSING",
+      "H3",
+      "mask",
+      "engineering:BOARD-7"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:BOARD-7",
+   "manufacturing:SCREEN-7"
+  ]
+ },
+ {
+  "id": "HOLD-004",
+  "title": "Info link stops one branch and review softens the other",
+  "category": "strength",
+  "why": "The frame has only an INFO link, so its strict user sees an empty map. The pack sheet gets severity 1 from a REVIEW link, and its strict user therefore sees UPSTREAM_REVIEW.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:TRAY-3",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:TRAY-3",
+      "revision": "A",
+      "properties": {
+       "height_mm": 15
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:FRAME-3",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:FRAME-3",
+      "revision": "A",
+      "properties": {
+       "height_mm": 80
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:WELD-3",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:WELD-3",
+      "revision": "A",
+      "properties": {
+       "amps": 90
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PACK-3",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PACK-3",
+      "revision": "A",
+      "properties": {
+       "height_mm": 15
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:SHIP-3",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:SHIP-3",
+      "revision": "A",
+      "properties": {
+       "carrier": "road"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:FRAME-3",
+      "target_ref": "engineering:TRAY-3",
+      "policy": "FOLLOW",
+      "strength": "INFO",
+      "fields": [
+       "height_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:WELD-3",
+      "target_ref": "engineering:FRAME-3",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "height_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:PACK-3",
+      "target_ref": "engineering:TRAY-3",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "fields": [
+       "height_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H4",
+      "dependent": "manufacturing:SHIP-3",
+      "target_ref": "manufacturing:PACK-3",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "height_mm"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "engineering:TRAY-3",
+     "revision": "B",
+     "properties": {
+      "height_mm": 18
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:TRAY-3": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:FRAME-3": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:WELD-3": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:PACK-3": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H3",
+      "height_mm",
+      "engineering:TRAY-3"
+     ]
+    ]
+   },
+   "manufacturing:SHIP-3": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_REVIEW",
+      "H4",
+      "height_mm",
+      "manufacturing:PACK-3"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:TRAY-3",
+   "manufacturing:PACK-3",
+   "manufacturing:SHIP-3"
+  ]
+ },
+ {
+  "id": "HOLD-005",
+  "title": "Pin moved forward to the current revision",
+  "category": "pinned",
+  "why": "The new pin is B with basis A, so the bore difference counts at severity 2. The pin equals the current revision, so there is no hold note, and the plan below is reached.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:BUSH-6",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:BUSH-6",
+      "revision": "A",
+      "properties": {
+       "bore_mm": 6
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:REAM-6",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:REAM-6",
+      "revision": "A",
+      "properties": {
+       "bore_mm": 6
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PLAN-6",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PLAN-6",
+      "revision": "A",
+      "properties": {
+       "shift": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:REAM-6",
+      "target_ref": "engineering:BUSH-6",
+      "policy": "PINNED",
+      "strength": "STRICT",
+      "fields": [
+       "bore_mm"
+      ],
+      "pinned_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:PLAN-6",
+      "target_ref": "manufacturing:REAM-6",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "bore_mm"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:BUSH-6",
+      "revision": "B",
+      "properties": {
+       "bore_mm": 7
+      },
+      "state": "APPROVED"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "set_link_state",
+     "link": "H1",
+     "active": false
+    },
+    {
+     "kind": "add_link",
+     "link": "H3",
+     "dependent": "manufacturing:REAM-6",
+     "target_ref": "engineering:BUSH-6",
+     "policy": "PINNED",
+     "strength": "STRICT",
+     "fields": [
+      "bore_mm"
+     ],
+     "basis_revision": "A",
+     "pinned_revision": "B"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:BUSH-6": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:REAM-6": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H3",
+      "bore_mm",
+      "engineering:BUSH-6"
+     ]
+    ]
+   },
+   "manufacturing:PLAN-6": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_OUTDATED",
+      "H2",
+      "bore_mm",
+      "manufacturing:REAM-6"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-006",
+  "title": "One pin not effective yet and one pin on a draft",
+  "category": "pinned",
+  "why": "The clock reaches 1 March, but revision B takes effect on 1 April, so the first pin is not visible and gives PIN_MISSING. Revision C is visible with the default state DRAFT, so the second pin gives PIN_DRAFT.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:KNOB-2",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:KNOB-2",
+      "revision": "A",
+      "properties": {
+       "grip": 3
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:KNOB-2",
+      "revision": "B",
+      "properties": {
+       "grip": 4
+      },
+      "state": "APPROVED",
+      "effective": "2026-04-01"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:KNOB-2",
+      "revision": "C",
+      "properties": {
+       "grip": 5
+      }
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:MOLD-2",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:MOLD-2",
+      "revision": "A",
+      "properties": {
+       "temp_c": 190
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:MOLD-3",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:MOLD-3",
+      "revision": "A",
+      "properties": {
+       "temp_c": 200
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:MOLD-3",
+      "target_ref": "engineering:KNOB-2",
+      "policy": "PINNED",
+      "strength": "STRICT",
+      "fields": [
+       "grip"
+      ],
+      "pinned_revision": "C"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:MOLD-2",
+      "target_ref": "engineering:KNOB-2",
+      "policy": "PINNED",
+      "strength": "REVIEW",
+      "fields": [
+       "grip"
+      ],
+      "basis_revision": "A",
+      "pinned_revision": "B"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-03-01",
+   "events": []
+  },
+  "view": null,
+  "expected": {
+   "engineering:KNOB-2": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:MOLD-2": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "PIN_MISSING",
+      "H1",
+      "*",
+      "engineering:KNOB-2"
+     ]
+    ]
+   },
+   "manufacturing:MOLD-3": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "PIN_DRAFT",
+      "H2",
+      "*",
+      "engineering:KNOB-2"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-007",
+  "title": "No basis on one link and no field on the other",
+  "category": "missing_evidence",
+  "why": "The torque link has no basis, and the finish field is absent from the housing. Both are severity 1 and affect their watched fields, so the plan is reached on both names.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "registry:SPEC-40",
+      "source": "registry",
+      "type": "specification"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-40",
+      "revision": "A",
+      "properties": {
+       "torque_nm": 3
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:HOUSING-40",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:HOUSING-40",
+      "revision": "A",
+      "properties": {
+       "depth_mm": 20
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:WI-400",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:WI-400",
+      "revision": "A",
+      "properties": {
+       "torque_nm": 3,
+       "finish": "raw"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PLAN-40",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PLAN-40",
+      "revision": "A",
+      "properties": {
+       "shift": 2
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:WI-400",
+      "target_ref": "registry:SPEC-40",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "torque_nm"
+      ]
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:WI-400",
+      "target_ref": "engineering:HOUSING-40",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "finish"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:PLAN-40",
+      "target_ref": "manufacturing:WI-400",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "torque_nm",
+       "finish"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "registry:SPEC-40",
+     "revision": "B",
+     "properties": {
+      "torque_nm": 4
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "registry:SPEC-40": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:HOUSING-40": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:WI-400": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "NO_BASIS",
+      "H1",
+      "*",
+      "registry:SPEC-40"
+     ],
+     [
+      "FIELD_MISSING",
+      "H2",
+      "finish",
+      "engineering:HOUSING-40"
+     ]
+    ]
+   },
+   "manufacturing:PLAN-40": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_REVIEW",
+      "H3",
+      "torque_nm",
+      "manufacturing:WI-400"
+     ],
+     [
+      "UPSTREAM_REVIEW",
+      "H3",
+      "finish",
+      "manufacturing:WI-400"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "registry:SPEC-40",
+   "manufacturing:WI-400",
+   "manufacturing:PLAN-40"
+  ]
+ },
+ {
+  "id": "HOLD-008",
+  "title": "Older revision approved again and a backdated approval",
+  "category": "approval_state",
+  "why": "The backdated approval of cog B (10 January) is still later than the approval of cog A (5 January), so B is current and the hob sheet is outdated. For the cam, the new approval of A is later than the approval of B, so A is current again. The sheet built on A is valid and the sheet built on B is outdated.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:CAM-5",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:CAM-5",
+      "revision": "A",
+      "properties": {
+       "lift_mm": 8
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:GRIND-5",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:GRIND-5",
+      "revision": "A",
+      "properties": {
+       "wheel": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:GRIND-5",
+      "target_ref": "engineering:CAM-5",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "lift_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:COG-5",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:COG-5",
+      "revision": "A",
+      "properties": {
+       "teeth": 20
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:COG-5",
+      "revision": "B",
+      "properties": {
+       "teeth": 21
+      },
+      "state": "DRAFT"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:HOB-5",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:HOB-5",
+      "revision": "A",
+      "properties": {
+       "feed": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:HOB-5",
+      "target_ref": "engineering:COG-5",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "teeth"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:CAM-5",
+      "revision": "B",
+      "properties": {
+       "lift_mm": 9
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:GRIND-6",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:GRIND-6",
+      "revision": "A",
+      "properties": {
+       "wheel": 2
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:GRIND-6",
+      "target_ref": "engineering:CAM-5",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "lift_mm"
+      ],
+      "basis_revision": "B"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "set_revision_state",
+     "record": "engineering:CAM-5",
+     "revision": "A",
+     "state": "APPROVED"
+    },
+    {
+     "kind": "set_revision_state",
+     "record": "engineering:COG-5",
+     "revision": "B",
+     "state": "APPROVED",
+     "effective": "2026-01-10"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:CAM-5": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:GRIND-5": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:GRIND-6": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H2",
+      "lift_mm",
+      "engineering:CAM-5"
+     ]
+    ]
+   },
+   "engineering:COG-5": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:HOB-5": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H3",
+      "teeth",
+      "engineering:COG-5"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:CAM-5",
+   "manufacturing:GRIND-6"
+  ]
+ },
+ {
+  "id": "HOLD-009",
+  "title": "Middle assembly retired without a successor",
+  "category": "approval_state",
+  "why": "The gearbox has no approved revision, so its own links are skipped. Its user gets NO_APPROVED_TARGET on ratio, and that named field reaches the plan as severity 1.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:GEAR-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:GEAR-1",
+      "revision": "A",
+      "properties": {
+       "ratio": 3
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:GEARBOX-1",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:GEARBOX-1",
+      "revision": "A",
+      "properties": {
+       "ratio": 3
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:WI-300",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:WI-300",
+      "revision": "A",
+      "properties": {
+       "ratio": 3
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PLAN-30",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PLAN-30",
+      "revision": "A",
+      "properties": {
+       "shift": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:GEARBOX-1",
+      "target_ref": "engineering:GEAR-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "ratio"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:WI-300",
+      "target_ref": "engineering:GEARBOX-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "ratio"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:PLAN-30",
+      "target_ref": "manufacturing:WI-300",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "ratio"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:GEAR-1",
+      "revision": "B",
+      "properties": {
+       "ratio": 4
+      },
+      "state": "APPROVED"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "set_revision_state",
+     "record": "engineering:GEARBOX-1",
+     "revision": "A",
+     "state": "RETIRED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:GEAR-1": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:GEARBOX-1": {
+    "status": 1,
+    "revision": null,
+    "reasons": [
+     [
+      "NO_APPROVED_REVISION",
+      "",
+      "*",
+      ""
+     ]
+    ]
+   },
+   "manufacturing:WI-300": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "NO_APPROVED_TARGET",
+      "H2",
+      "*",
+      "engineering:GEARBOX-1"
+     ]
+    ]
+   },
+   "manufacturing:PLAN-30": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_REVIEW",
+      "H3",
+      "ratio",
+      "manufacturing:WI-300"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:GEARBOX-1",
+   "manufacturing:WI-300",
+   "manufacturing:PLAN-30"
+  ]
+ },
+ {
+  "id": "HOLD-010",
+  "title": "Reissue covers one input and misses the other",
+  "category": "dependent_reissue",
+  "why": "The new link for revision B covers the new nozzle. The material link applies to all revisions and still has basis A, so the reissued sheet is outdated on material only.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:NOZZLE-8",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:NOZZLE-8",
+      "revision": "A",
+      "properties": {
+       "angle_deg": 30
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "registry:MAT-8",
+      "source": "registry",
+      "type": "specification"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:MAT-8",
+      "revision": "A",
+      "properties": {
+       "material": "PEEK"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:SPRAY-8",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:SPRAY-8",
+      "revision": "A",
+      "properties": {
+       "bar": 3
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:SPRAY-8",
+      "target_ref": "engineering:NOZZLE-8",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "angle_deg"
+      ],
+      "basis_revision": "A",
+      "dependent_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:SPRAY-8",
+      "target_ref": "registry:MAT-8",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "material"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:NOZZLE-8",
+      "revision": "B",
+      "properties": {
+       "angle_deg": 35
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:MAT-8",
+      "revision": "B",
+      "properties": {
+       "material": "PTFE"
+      },
+      "state": "APPROVED"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "manufacturing:SPRAY-8",
+     "revision": "B",
+     "properties": {
+      "bar": 4
+     },
+     "state": "APPROVED"
+    },
+    {
+     "kind": "add_link",
+     "link": "H3",
+     "dependent": "manufacturing:SPRAY-8",
+     "target_ref": "engineering:NOZZLE-8",
+     "policy": "FOLLOW",
+     "strength": "STRICT",
+     "fields": [
+      "angle_deg"
+     ],
+     "basis_revision": "B",
+     "dependent_revision": "B"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:NOZZLE-8": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "registry:MAT-8": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:SPRAY-8": {
+    "status": 2,
+    "revision": "B",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H2",
+      "material",
+      "registry:MAT-8"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-011",
+  "title": "Dormant link is switched on again",
+  "category": "link_change",
+  "why": "The spring changed while the link was off. Once active, the link compares basis A with current B. The plan has undeclared fields and gets the named field at severity 1.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:SPRING-4",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:SPRING-4",
+      "revision": "A",
+      "properties": {
+       "rate": 10
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PRESS-4",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PRESS-4",
+      "revision": "A",
+      "properties": {
+       "rate": 10
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PLAN-4",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PLAN-4",
+      "revision": "A",
+      "properties": {
+       "shift": 3
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:PRESS-4",
+      "target_ref": "engineering:SPRING-4",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "rate"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:PLAN-4",
+      "target_ref": "manufacturing:PRESS-4",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-12",
+    "events": [
+     {
+      "kind": "set_link_state",
+      "link": "H1",
+      "active": false
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:SPRING-4",
+      "revision": "B",
+      "properties": {
+       "rate": 12
+      },
+      "state": "APPROVED"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "set_link_state",
+     "link": "H1",
+     "active": true
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:SPRING-4": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:PRESS-4": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "rate",
+      "engineering:SPRING-4"
+     ]
+    ]
+   },
+   "manufacturing:PLAN-4": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_OUTDATED",
+      "H2",
+      "rate",
+      "manufacturing:PRESS-4"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-012",
+  "title": "Diamond where one arm filters the change",
+  "category": "diamond",
+  "why": "Only the left arm watches the changed thickness. The right arm watches color and passes nothing on. The top uses a REVIEW link to the left arm, so severity 2 becomes 1.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:SHEET-9",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:SHEET-9",
+      "revision": "A",
+      "properties": {
+       "thickness_mm": 2,
+       "color": "gray"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:SIDE-L",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:SIDE-L",
+      "revision": "A",
+      "properties": {
+       "thickness_mm": 2
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:SIDE-R",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:SIDE-R",
+      "revision": "A",
+      "properties": {
+       "thickness_mm": 2
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:CABINET-9",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:CABINET-9",
+      "revision": "A",
+      "properties": {
+       "mass": 30
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:SIDE-L",
+      "target_ref": "engineering:SHEET-9",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "thickness_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "engineering:SIDE-R",
+      "target_ref": "engineering:SHEET-9",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "color"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "engineering:CABINET-9",
+      "target_ref": "engineering:SIDE-L",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "fields": [
+       "thickness_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H4",
+      "dependent": "engineering:CABINET-9",
+      "target_ref": "engineering:SIDE-R",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "thickness_mm"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "engineering:SHEET-9",
+     "revision": "B",
+     "properties": {
+      "thickness_mm": 3,
+      "color": "gray"
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:SHEET-9": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:SIDE-L": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "thickness_mm",
+      "engineering:SHEET-9"
+     ]
+    ]
+   },
+   "engineering:SIDE-R": {
+    "status": 0,
+    "revision": "A",
+    "reasons": [
+     [
+      "REVISION_NOT_RELEVANT",
+      "H2",
+      "*",
+      "engineering:SHEET-9"
+     ]
+    ]
+   },
+   "engineering:CABINET-9": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_OUTDATED",
+      "H3",
+      "thickness_mm",
+      "engineering:SIDE-L"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:SHEET-9",
+   "engineering:SIDE-L",
+   "engineering:CABINET-9"
+  ]
+ },
+ {
+  "id": "HOLD-013",
+  "title": "Diamond with a named arm and an unknown arm",
+  "category": "diamond",
+  "why": "One arm names the pitch and brings severity 2. The other arm has undeclared fields and brings * at severity 1. The maximum is 2 and both reasons stay.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:SCREW-3",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:SCREW-3",
+      "revision": "A",
+      "properties": {
+       "pitch_mm": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:NUT-3",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:NUT-3",
+      "revision": "A",
+      "properties": {
+       "pitch_mm": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:INSERT-3",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:INSERT-3",
+      "revision": "A",
+      "properties": {
+       "pitch_mm": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:JOINT-3",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:JOINT-3",
+      "revision": "A",
+      "properties": {
+       "mass": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:NUT-3",
+      "target_ref": "engineering:SCREW-3",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "pitch_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "engineering:INSERT-3",
+      "target_ref": "engineering:SCREW-3",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "engineering:JOINT-3",
+      "target_ref": "engineering:NUT-3",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "pitch_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H4",
+      "dependent": "engineering:JOINT-3",
+      "target_ref": "engineering:INSERT-3",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "pitch_mm"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "engineering:SCREW-3",
+     "revision": "B",
+     "properties": {
+      "pitch_mm": 1.25
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:SCREW-3": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:NUT-3": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "pitch_mm",
+      "engineering:SCREW-3"
+     ]
+    ]
+   },
+   "engineering:INSERT-3": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UNKNOWN_FIELDS",
+      "H2",
+      "*",
+      "engineering:SCREW-3"
+     ]
+    ]
+   },
+   "engineering:JOINT-3": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_OUTDATED",
+      "H3",
+      "pitch_mm",
+      "engineering:NUT-3"
+     ],
+     [
+      "UPSTREAM_REVIEW",
+      "H4",
+      "*",
+      "engineering:INSERT-3"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:SCREW-3",
+   "engineering:NUT-3",
+   "engineering:JOINT-3"
+  ]
+ },
+ {
+  "id": "HOLD-014",
+  "title": "Chain stops where the watched name differs",
+  "category": "deep_chain",
+  "why": "The tube is outdated on length_mm. The rack watches only weight_kg on the tube, so nothing passes that point and the two records above have no reasons.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:BAR-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:BAR-1",
+      "revision": "A",
+      "properties": {
+       "length_mm": 500
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:TUBE-2",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:TUBE-2",
+      "revision": "A",
+      "properties": {
+       "length_mm": 500,
+       "weight_kg": 2
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:RACK-3",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:RACK-3",
+      "revision": "A",
+      "properties": {
+       "weight_kg": 9
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:LIFT-4",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:LIFT-4",
+      "revision": "A",
+      "properties": {
+       "weight_kg": 9
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:TUBE-2",
+      "target_ref": "engineering:BAR-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "length_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "engineering:RACK-3",
+      "target_ref": "engineering:TUBE-2",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "weight_kg"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:LIFT-4",
+      "target_ref": "engineering:RACK-3",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "weight_kg"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "engineering:BAR-1",
+     "revision": "B",
+     "properties": {
+      "length_mm": 520
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:BAR-1": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:TUBE-2": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "length_mm",
+      "engineering:BAR-1"
+     ]
+    ]
+   },
+   "engineering:RACK-3": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:LIFT-4": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:BAR-1",
+   "engineering:TUBE-2"
+  ]
+ },
+ {
+  "id": "HOLD-015",
+  "title": "Two level product tree with an instruction on top",
+  "category": "deep_chain",
+  "why": "The thread change goes up a strict branch at severity 2 and a review branch at severity 1. The product keeps both, and its instruction has undeclared fields, so severity 2 becomes 1 with the field name kept.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:STUD-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:STUD-1",
+      "revision": "A",
+      "properties": {
+       "thread": "M8"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:GASKET-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:GASKET-1",
+      "revision": "A",
+      "properties": {
+       "size": 40
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:SUB-1",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:SUB-1",
+      "revision": "A",
+      "properties": {
+       "thread": "M8"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:SUB-2",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:SUB-2",
+      "revision": "A",
+      "properties": {
+       "thread": "M8"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:MOD-1",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:MOD-1",
+      "revision": "A",
+      "properties": {
+       "thread": "M8"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:MOD-2",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:MOD-2",
+      "revision": "A",
+      "properties": {
+       "thread": "M8"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:ENGINE-1",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:ENGINE-1",
+      "revision": "A",
+      "properties": {
+       "thread": "M8"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:WI-900",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:WI-900",
+      "revision": "A",
+      "properties": {
+       "torque_nm": 20
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:SUB-1",
+      "target_ref": "engineering:STUD-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "thread"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "engineering:SUB-2",
+      "target_ref": "engineering:STUD-1",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "fields": [
+       "thread"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "engineering:MOD-1",
+      "target_ref": "engineering:SUB-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "thread"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H4",
+      "dependent": "engineering:MOD-2",
+      "target_ref": "engineering:SUB-2",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "thread"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H5",
+      "dependent": "engineering:ENGINE-1",
+      "target_ref": "engineering:MOD-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "thread"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H6",
+      "dependent": "engineering:ENGINE-1",
+      "target_ref": "engineering:MOD-2",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "thread"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H7",
+      "dependent": "manufacturing:WI-900",
+      "target_ref": "engineering:ENGINE-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H8",
+      "dependent": "engineering:ENGINE-1",
+      "target_ref": "engineering:GASKET-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "size"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "engineering:STUD-1",
+     "revision": "B",
+     "properties": {
+      "thread": "M10"
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:STUD-1": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:GASKET-1": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "engineering:SUB-1": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "thread",
+      "engineering:STUD-1"
+     ]
+    ]
+   },
+   "engineering:SUB-2": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H2",
+      "thread",
+      "engineering:STUD-1"
+     ]
+    ]
+   },
+   "engineering:MOD-1": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_OUTDATED",
+      "H3",
+      "thread",
+      "engineering:SUB-1"
+     ]
+    ]
+   },
+   "engineering:MOD-2": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_REVIEW",
+      "H4",
+      "thread",
+      "engineering:SUB-2"
+     ]
+    ]
+   },
+   "engineering:ENGINE-1": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_OUTDATED",
+      "H5",
+      "thread",
+      "engineering:MOD-1"
+     ],
+     [
+      "UPSTREAM_REVIEW",
+      "H6",
+      "thread",
+      "engineering:MOD-2"
+     ]
+    ]
+   },
+   "manufacturing:WI-900": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_OUTDATED",
+      "H7",
+      "thread",
+      "engineering:ENGINE-1"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:STUD-1",
+   "engineering:SUB-1",
+   "engineering:MOD-1",
+   "engineering:ENGINE-1",
+   "manufacturing:WI-900"
+  ]
+ },
+ {
+  "id": "HOLD-016",
+  "title": "Old pins and outside evidence keep loops harmless",
+  "category": "cycle",
+  "why": "The key and slot form a real loop, but the slot has independent evidence, so neither gets a reason. The door is pinned to hinge A while hinge B is current, so there is no arrow back and no cyclic group. The dial cites its own old revision A, which also draws no arrow. The door and the dial only get hold notes.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:KEY-7",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:KEY-7",
+      "revision": "A",
+      "properties": {
+       "depth_mm": 4
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:SLOT-7",
+      "source": "engineering",
+      "type": "part",
+      "independent_evidence": true
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:SLOT-7",
+      "revision": "A",
+      "properties": {
+       "depth_mm": 4
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H4",
+      "dependent": "engineering:KEY-7",
+      "target_ref": "engineering:SLOT-7",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "depth_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H5",
+      "dependent": "engineering:SLOT-7",
+      "target_ref": "engineering:KEY-7",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:HINGE-7",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:HINGE-7",
+      "revision": "A",
+      "properties": {
+       "width_mm": 30
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:DOOR-7",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:DOOR-7",
+      "revision": "A",
+      "properties": {
+       "opening_mm": 700
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:DIAL-7",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:DIAL-7",
+      "revision": "A",
+      "properties": {
+       "offset_mm": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:HINGE-7",
+      "target_ref": "engineering:DOOR-7",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "opening_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "engineering:DIAL-7",
+      "target_ref": "engineering:DIAL-7",
+      "policy": "PINNED",
+      "strength": "STRICT",
+      "fields": [
+       "offset_mm"
+      ],
+      "pinned_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:HINGE-7",
+      "revision": "B",
+      "properties": {
+       "width_mm": 35
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:DIAL-7",
+      "revision": "B",
+      "properties": {
+       "offset_mm": 2
+      },
+      "state": "APPROVED"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_link",
+     "link": "H2",
+     "dependent": "engineering:DOOR-7",
+     "target_ref": "engineering:HINGE-7",
+     "policy": "PINNED",
+     "strength": "STRICT",
+     "fields": [
+      "width_mm"
+     ],
+     "pinned_revision": "A"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:KEY-7": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "engineering:SLOT-7": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "engineering:HINGE-7": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:DOOR-7": {
+    "status": 0,
+    "revision": "A",
+    "reasons": [
+     [
+      "PIN_HELD",
+      "H2",
+      "*",
+      "engineering:HINGE-7"
+     ]
+    ]
+   },
+   "engineering:DIAL-7": {
+    "status": 0,
+    "revision": "B",
+    "reasons": [
+     [
+      "PIN_HELD",
+      "H3",
+      "*",
+      "engineering:DIAL-7"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-017",
+  "title": "Unsupported loop with undeclared fields reaches outside",
+  "category": "cycle",
+  "why": "The new link closes a three part loop with no independent evidence. Undeclared links pass * unchanged. The instruction is outside the loop, so it has no cycle reason but is reached by *.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:ROTOR-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:ROTOR-1",
+      "revision": "A",
+      "properties": {
+       "mass": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:STATOR-2",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:STATOR-2",
+      "revision": "A",
+      "properties": {
+       "mass": 2
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:CASE-3",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:CASE-3",
+      "revision": "A",
+      "properties": {
+       "torque_nm": 8
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:WI-600",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:WI-600",
+      "revision": "A",
+      "properties": {
+       "torque_nm": 8
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:STATOR-2",
+      "target_ref": "engineering:ROTOR-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "engineering:CASE-3",
+      "target_ref": "engineering:STATOR-2",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H4",
+      "dependent": "manufacturing:WI-600",
+      "target_ref": "engineering:CASE-3",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "torque_nm"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_link",
+     "link": "H3",
+     "dependent": "engineering:ROTOR-1",
+     "target_ref": "engineering:CASE-3",
+     "policy": "FOLLOW",
+     "strength": "STRICT",
+     "basis_revision": "A"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:ROTOR-1": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "CYCLE_UNSUPPORTED",
+      "",
+      "*",
+      ""
+     ],
+     [
+      "UPSTREAM_REVIEW",
+      "H3",
+      "*",
+      "engineering:CASE-3"
+     ]
+    ]
+   },
+   "engineering:STATOR-2": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "CYCLE_UNSUPPORTED",
+      "",
+      "*",
+      ""
+     ],
+     [
+      "UPSTREAM_REVIEW",
+      "H1",
+      "*",
+      "engineering:ROTOR-1"
+     ]
+    ]
+   },
+   "engineering:CASE-3": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "CYCLE_UNSUPPORTED",
+      "",
+      "*",
+      ""
+     ],
+     [
+      "UPSTREAM_REVIEW",
+      "H2",
+      "*",
+      "engineering:STATOR-2"
+     ]
+    ]
+   },
+   "manufacturing:WI-600": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_REVIEW",
+      "H4",
+      "*",
+      "engineering:CASE-3"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-018",
+  "title": "Hiding one loop member removes the visible loop",
+  "category": "cycle",
+  "why": "Arrows are drawn only between eligible records, so hiding the clip leaves no cyclic group. The latch reports restricted evidence on its watched field, which reaches the instruction by name.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:LATCH-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:LATCH-1",
+      "revision": "A",
+      "properties": {
+       "gap_mm": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:CLIP-2",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:CLIP-2",
+      "revision": "A",
+      "properties": {
+       "gap_mm": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:WI-610",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:WI-610",
+      "revision": "A",
+      "properties": {
+       "torque_nm": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:LATCH-1",
+      "target_ref": "engineering:CLIP-2",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "gap_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "engineering:CLIP-2",
+      "target_ref": "engineering:LATCH-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "gap_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:WI-610",
+      "target_ref": "engineering:LATCH-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "gap_mm"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "set_access",
+     "record": "engineering:CLIP-2",
+     "access": "restricted"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:LATCH-1": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "RESTRICTED_EVIDENCE",
+      "",
+      "*",
+      ""
+     ]
+    ]
+   },
+   "manufacturing:WI-610": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_REVIEW",
+      "H3",
+      "gap_mm",
+      "engineering:LATCH-1"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [
+   "engineering:CLIP-2"
+  ],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-019",
+  "title": "Rejected alias, unresolved alias and a same-number part",
+  "category": "identity",
+  "why": "The manufacturing record shares only the short number, so its change reaches its own crate sheet and not WI-500. Both mappings end their links at step 1 with severity 1 on their watched fields. The plan has undeclared fields and receives each named field.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:MOTOR-5",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:MOTOR-5",
+      "revision": "A",
+      "properties": {
+       "shaft_mm": 8
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:WI-500",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:WI-500",
+      "revision": "A",
+      "properties": {
+       "shaft_mm": 8,
+       "material": "steel"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PLAN-5",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PLAN-5",
+      "revision": "A",
+      "properties": {
+       "shift": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:MOTOR-5",
+      "source": "manufacturing",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:MOTOR-5",
+      "revision": "A",
+      "properties": {
+       "shaft_mm": 8
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:CRATE-5",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:CRATE-5",
+      "revision": "A",
+      "properties": {
+       "qty": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H4",
+      "dependent": "manufacturing:CRATE-5",
+      "target_ref": "manufacturing:MOTOR-5",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "shaft_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "set_mapping",
+      "ref": "registry:PN-501",
+      "record": "engineering:MOTOR-5",
+      "state": "CONFIRMED"
+     },
+     {
+      "kind": "set_mapping",
+      "ref": "registry:PN-502",
+      "record": null,
+      "state": "UNRESOLVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:WI-500",
+      "target_ref": "registry:PN-501",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "shaft_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:WI-500",
+      "target_ref": "registry:PN-502",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "material"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:PLAN-5",
+      "target_ref": "manufacturing:WI-500",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "set_mapping",
+     "ref": "registry:PN-501",
+     "record": "engineering:MOTOR-5",
+     "state": "REJECTED",
+     "note": "wrong motor"
+    },
+    {
+     "kind": "add_revision",
+     "record": "manufacturing:MOTOR-5",
+     "revision": "B",
+     "properties": {
+      "shaft_mm": 9
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:MOTOR-5": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:MOTOR-5": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:CRATE-5": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H4",
+      "shaft_mm",
+      "manufacturing:MOTOR-5"
+     ]
+    ]
+   },
+   "manufacturing:WI-500": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "ID_REJECTED",
+      "H1",
+      "*",
+      ""
+     ],
+     [
+      "ID_UNRESOLVED",
+      "H2",
+      "*",
+      ""
+     ]
+    ]
+   },
+   "manufacturing:PLAN-5": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_REVIEW",
+      "H3",
+      "shaft_mm",
+      "manufacturing:WI-500"
+     ],
+     [
+      "UPSTREAM_REVIEW",
+      "H3",
+      "material",
+      "manufacturing:WI-500"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-020",
+  "title": "Conflict settled and a confirmed alias without a record",
+  "category": "identity",
+  "why": "The vent alias is confirmed to a record that does not exist, which gives MISSING_RECORD. The confirmed alias now reaches SPEC-9, whose limit changed since basis A, giving severity 1 on a REVIEW link. The furnace sheet uses the record name directly and was already outdated.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "registry:SPEC-9",
+      "source": "registry",
+      "type": "specification"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-9",
+      "revision": "A",
+      "properties": {
+       "limit_c": 200
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:KILN-9",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:KILN-9",
+      "revision": "A",
+      "properties": {
+       "hours": 3
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:FURNACE-9",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:FURNACE-9",
+      "revision": "A",
+      "properties": {
+       "hours": 5
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:VENT-9",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:VENT-9",
+      "revision": "A",
+      "properties": {
+       "fan": 2
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:VENT-9",
+      "target_ref": "registry:STD-91",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "limit_c"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "set_mapping",
+      "ref": "registry:STD-90",
+      "record": "registry:SPEC-9",
+      "state": "CONFLICTING"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:KILN-9",
+      "target_ref": "registry:STD-90",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "fields": [
+       "limit_c"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:FURNACE-9",
+      "target_ref": "registry:SPEC-9",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "limit_c"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-9",
+      "revision": "B",
+      "properties": {
+       "limit_c": 180
+      },
+      "state": "APPROVED"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "set_mapping",
+     "ref": "registry:STD-90",
+     "record": "registry:SPEC-9",
+     "state": "CONFIRMED"
+    },
+    {
+     "kind": "set_mapping",
+     "ref": "registry:STD-91",
+     "record": "registry:SPEC-99",
+     "state": "CONFIRMED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "registry:SPEC-9": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:KILN-9": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "limit_c",
+      "registry:SPEC-9"
+     ]
+    ]
+   },
+   "manufacturing:FURNACE-9": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H2",
+      "limit_c",
+      "registry:SPEC-9"
+     ]
+    ]
+   },
+   "manufacturing:VENT-9": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "MISSING_RECORD",
+      "H3",
+      "*",
+      ""
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-021",
+  "title": "Late record arrives as a draft",
+  "category": "late_record",
+  "why": "The reference now finds a record, but its only revision is DRAFT by default. The record has no approved revision, its user has no approved target, and the plan is reached on torque_nm.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "manufacturing:WI-700",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:WI-700",
+      "revision": "A",
+      "properties": {
+       "torque_nm": 4
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PLAN-70",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PLAN-70",
+      "revision": "A",
+      "properties": {
+       "shift": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:WI-700",
+      "target_ref": "registry:SPEC-70",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "torque_nm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:PLAN-70",
+      "target_ref": "manufacturing:WI-700",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "torque_nm"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_record",
+     "record": "registry:SPEC-70",
+     "source": "registry",
+     "type": "specification"
+    },
+    {
+     "kind": "add_revision",
+     "record": "registry:SPEC-70",
+     "revision": "A",
+     "properties": {
+      "torque_nm": 4
+     }
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "registry:SPEC-70": {
+    "status": 1,
+    "revision": null,
+    "reasons": [
+     [
+      "NO_APPROVED_REVISION",
+      "",
+      "*",
+      ""
+     ]
+    ]
+   },
+   "manufacturing:WI-700": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "NO_APPROVED_TARGET",
+      "H1",
+      "*",
+      "registry:SPEC-70"
+     ]
+    ]
+   },
+   "manufacturing:PLAN-70": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_REVIEW",
+      "H2",
+      "torque_nm",
+      "manufacturing:WI-700"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "registry:SPEC-70",
+   "manufacturing:WI-700",
+   "manufacturing:PLAN-70"
+  ]
+ },
+ {
+  "id": "HOLD-022",
+  "title": "One authority restored, one superseded, one unverified",
+  "category": "authority",
+  "why": "SPEC-21 is controlling again, so its first user is valid. The second sheet also relies on SPEC-22, now superseded, which is severity 2. The third relies on an unverified specification at severity 1.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "registry:SPEC-21",
+      "source": "registry",
+      "type": "specification",
+      "authority": "SUPERSEDED"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-21",
+      "revision": "A",
+      "properties": {
+       "dose": 2
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "registry:SPEC-22",
+      "source": "registry",
+      "type": "specification",
+      "authority": "UNVERIFIED"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-22",
+      "revision": "A",
+      "properties": {
+       "dose": 3
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "registry:SPEC-23",
+      "source": "registry",
+      "type": "specification",
+      "authority": "UNVERIFIED"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-23",
+      "revision": "A",
+      "properties": {
+       "dose": 4
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:MIX-3",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:MIX-3",
+      "revision": "A",
+      "properties": {
+       "rpm": 90
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H4",
+      "dependent": "manufacturing:MIX-3",
+      "target_ref": "registry:SPEC-23",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "dose"
+      ],
+      "basis_revision": "A",
+      "requires_authority": true
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:MIX-1",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:MIX-1",
+      "revision": "A",
+      "properties": {
+       "rpm": 60
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:MIX-2",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:MIX-2",
+      "revision": "A",
+      "properties": {
+       "rpm": 80
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:MIX-1",
+      "target_ref": "registry:SPEC-21",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "dose"
+      ],
+      "basis_revision": "A",
+      "requires_authority": true
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:MIX-2",
+      "target_ref": "registry:SPEC-21",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "dose"
+      ],
+      "basis_revision": "A",
+      "requires_authority": true
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:MIX-2",
+      "target_ref": "registry:SPEC-22",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "dose"
+      ],
+      "basis_revision": "A",
+      "requires_authority": true
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "set_authority",
+     "record": "registry:SPEC-21",
+     "authority": "CONTROLLING"
+    },
+    {
+     "kind": "set_authority",
+     "record": "registry:SPEC-22",
+     "authority": "SUPERSEDED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "registry:SPEC-21": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "registry:SPEC-22": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:MIX-1": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:MIX-2": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "AUTHORITY_SUPERSEDED",
+      "H3",
+      "*",
+      "registry:SPEC-22"
+     ]
+    ]
+   },
+   "registry:SPEC-23": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:MIX-3": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "AUTHORITY_UNVERIFIED",
+      "H4",
+      "*",
+      "registry:SPEC-23"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "registry:SPEC-22",
+   "manufacturing:MIX-2"
+  ]
+ },
+ {
+  "id": "HOLD-023",
+  "title": "Two hidden inputs give one anonymous reason",
+  "category": "access",
+  "why": "Both hidden targets give the same reason with empty link and upstream, so the set holds it once. Its effect still covers gap_mm, which reaches the plan.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:CORE-1",
+      "source": "engineering",
+      "type": "part",
+      "access": "restricted"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:CORE-1",
+      "revision": "A",
+      "properties": {
+       "gap_mm": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:CORE-2",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:CORE-2",
+      "revision": "A",
+      "properties": {
+       "load_n": 50
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "registry:SPEC-60",
+      "source": "registry",
+      "type": "specification"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-60",
+      "revision": "A",
+      "properties": {
+       "torque_nm": 6
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:WI-620",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:WI-620",
+      "revision": "A",
+      "properties": {
+       "gap_mm": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PLAN-62",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PLAN-62",
+      "revision": "A",
+      "properties": {
+       "shift": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:WI-620",
+      "target_ref": "engineering:CORE-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "gap_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:WI-620",
+      "target_ref": "engineering:CORE-2",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "load_n"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:WI-620",
+      "target_ref": "registry:SPEC-60",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "fields": [
+       "torque_nm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H4",
+      "dependent": "manufacturing:PLAN-62",
+      "target_ref": "manufacturing:WI-620",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "gap_mm"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-60",
+      "revision": "B",
+      "properties": {
+       "torque_nm": 7
+      },
+      "state": "APPROVED"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "set_access",
+     "record": "engineering:CORE-2",
+     "access": "restricted"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "registry:SPEC-60": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:WI-620": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "RESTRICTED_EVIDENCE",
+      "",
+      "*",
+      ""
+     ],
+     [
+      "FIELD_CHANGED",
+      "H3",
+      "torque_nm",
+      "registry:SPEC-60"
+     ]
+    ]
+   },
+   "manufacturing:PLAN-62": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_REVIEW",
+      "H4",
+      "gap_mm",
+      "manufacturing:WI-620"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [
+   "engineering:CORE-1",
+   "engineering:CORE-2"
+  ],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-024",
+  "title": "Record moves to a label the viewer holds",
+  "category": "access",
+  "why": "The optic moves from legal_hold to export_controlled, which the viewer holds, so the earlier lens change is now evaluated through the whole chain. The claim keeps legal_hold and is hidden, and its user only reports restricted evidence.",
+  "viewer": [
+   "public",
+   "export_controlled"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:LENS-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:LENS-1",
+      "revision": "A",
+      "properties": {
+       "focal_mm": 50
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:OPTIC-1",
+      "source": "engineering",
+      "type": "assembly",
+      "access": "legal_hold"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:OPTIC-1",
+      "revision": "A",
+      "properties": {
+       "focal_mm": 50
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:ALIGN-1",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:ALIGN-1",
+      "revision": "A",
+      "properties": {
+       "focal_mm": 50
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "registry:CLAIM-1",
+      "source": "registry",
+      "type": "specification",
+      "access": "legal_hold"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:CLAIM-1",
+      "revision": "A",
+      "properties": {
+       "page": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:ALIGN-2",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:ALIGN-2",
+      "revision": "A",
+      "properties": {
+       "steps": 2
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:OPTIC-1",
+      "target_ref": "engineering:LENS-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "focal_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:ALIGN-1",
+      "target_ref": "engineering:OPTIC-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "focal_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:ALIGN-2",
+      "target_ref": "registry:CLAIM-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "page"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:LENS-1",
+      "revision": "B",
+      "properties": {
+       "focal_mm": 55
+      },
+      "state": "APPROVED"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "set_access",
+     "record": "engineering:OPTIC-1",
+     "access": "export_controlled"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:LENS-1": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:OPTIC-1": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "focal_mm",
+      "engineering:LENS-1"
+     ]
+    ]
+   },
+   "manufacturing:ALIGN-1": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_OUTDATED",
+      "H2",
+      "focal_mm",
+      "engineering:OPTIC-1"
+     ]
+    ]
+   },
+   "manufacturing:ALIGN-2": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "RESTRICTED_EVIDENCE",
+      "",
+      "*",
+      ""
+     ]
+    ]
+   }
+  },
+  "expected_absent": [
+   "registry:CLAIM-1"
+  ],
+  "evidence_path": [
+   "engineering:OPTIC-1",
+   "manufacturing:ALIGN-1"
+  ]
+ },
+ {
+  "id": "HOLD-025",
+  "title": "Clock reaches a planned link removal",
+  "category": "time",
+  "why": "On 1 March the planned removal of H1 is effective, so its sheet is clear. The planned downgrade of the alias starts on 15 March and is not visible yet, so the other sheet stays outdated.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:WHEEL-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:WHEEL-1",
+      "revision": "A",
+      "properties": {
+       "radius_mm": 20
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:TURN-1",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:TURN-1",
+      "revision": "A",
+      "properties": {
+       "rpm": 100
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:TURN-2",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:TURN-2",
+      "revision": "A",
+      "properties": {
+       "rpm": 200
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "set_mapping",
+      "ref": "registry:PN-700",
+      "record": "engineering:WHEEL-1",
+      "state": "CONFIRMED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:TURN-1",
+      "target_ref": "engineering:WHEEL-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "radius_mm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:TURN-2",
+      "target_ref": "registry:PN-700",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "radius_mm"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:WHEEL-1",
+      "revision": "B",
+      "properties": {
+       "radius_mm": 22
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "set_link_state",
+      "link": "H1",
+      "active": false,
+      "effective": "2026-03-01"
+     },
+     {
+      "kind": "set_mapping",
+      "ref": "registry:PN-700",
+      "record": "engineering:WHEEL-1",
+      "state": "CANDIDATE",
+      "effective": "2026-03-15"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-03-01",
+   "events": []
+  },
+  "view": null,
+  "expected": {
+   "engineering:WHEEL-1": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:TURN-1": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:TURN-2": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H2",
+      "radius_mm",
+      "engineering:WHEEL-1"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-026",
+  "title": "Preview of a planned withdrawal",
+  "category": "time",
+  "why": "The view looks at 1 May with present knowledge, so the planned withdrawal of B counts. A is current again: the follower built on B is outdated, and the sheet pinned to B has a retired pin.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:BLADE-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:BLADE-1",
+      "revision": "A",
+      "properties": {
+       "angle_deg": 10
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:HONE-1",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:HONE-1",
+      "revision": "A",
+      "properties": {
+       "grit": 800
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:HONE-2",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:HONE-2",
+      "revision": "A",
+      "properties": {
+       "grit": 600
+      },
+      "state": "APPROVED"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:BLADE-1",
+      "revision": "B",
+      "properties": {
+       "angle_deg": 12
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:HONE-1",
+      "target_ref": "engineering:BLADE-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "angle_deg"
+      ],
+      "basis_revision": "B"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:HONE-2",
+      "target_ref": "engineering:BLADE-1",
+      "policy": "PINNED",
+      "strength": "REVIEW",
+      "fields": [
+       "angle_deg"
+      ],
+      "pinned_revision": "B"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "set_revision_state",
+     "record": "engineering:BLADE-1",
+     "revision": "B",
+     "state": "WITHDRAWN",
+     "effective": "2026-05-01"
+    }
+   ]
+  },
+  "view": {
+   "effective": "2026-05-01",
+   "known": "2026-02-10"
+  },
+  "expected": {
+   "engineering:BLADE-1": {
+    "status": 0,
+    "revision": "A",
+    "reasons": []
+   },
+   "manufacturing:HONE-1": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "angle_deg",
+      "engineering:BLADE-1"
+     ]
+    ]
+   },
+   "manufacturing:HONE-2": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "PIN_RETIRED",
+      "H2",
+      "*",
+      "engineering:BLADE-1"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:BLADE-1",
+   "manufacturing:HONE-1"
+  ]
+ },
+ {
+  "id": "HOLD-027",
+  "title": "January view leaves out later records and links",
+  "category": "historical_view",
+  "why": "On 25 January the ring was at B, so the sheet was outdated. The specification, its link and ring revision C were recorded later and are not visible.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:RING-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:RING-1",
+      "revision": "A",
+      "properties": {
+       "bore_mm": 30
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:HONE-30",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:HONE-30",
+      "revision": "A",
+      "properties": {
+       "grit": 300
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:HONE-30",
+      "target_ref": "engineering:RING-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "bore_mm"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-20",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:RING-1",
+      "revision": "B",
+      "properties": {
+       "bore_mm": 31
+      },
+      "state": "APPROVED"
+     }
+    ]
+   },
+   {
+    "known": "2026-02-01",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "registry:SPEC-80",
+      "source": "registry",
+      "type": "specification"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-80",
+      "revision": "A",
+      "properties": {
+       "tol": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:HONE-30",
+      "target_ref": "registry:SPEC-80",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "tol"
+      ]
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "engineering:RING-1",
+     "revision": "C",
+     "properties": {
+      "bore_mm": 30
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": {
+   "effective": "2026-01-25",
+   "known": "2026-01-25"
+  },
+  "expected": {
+   "engineering:RING-1": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:HONE-30": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "bore_mm",
+      "engineering:RING-1"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [
+   "registry:SPEC-80"
+  ],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-028",
+  "title": "Empty transaction on the same day",
+  "category": "no_op",
+  "why": "Nothing is added and the clock does not move, so the existing review states stay as they were.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:CLAMP-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:CLAMP-1",
+      "revision": "A",
+      "properties": {
+       "force_n": 100
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:HOLD-1",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:HOLD-1",
+      "revision": "A",
+      "properties": {
+       "force_n": 100
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PLAN-1",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PLAN-1",
+      "revision": "A",
+      "properties": {
+       "shift": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:HOLD-1",
+      "target_ref": "engineering:CLAMP-1",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "fields": [
+       "force_n"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "manufacturing:PLAN-1",
+      "target_ref": "manufacturing:HOLD-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "force_n"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-20",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:CLAMP-1",
+      "revision": "B",
+      "properties": {
+       "force_n": 120
+      },
+      "state": "APPROVED"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-01-20",
+   "events": []
+  },
+  "view": null,
+  "expected": {
+   "engineering:CLAMP-1": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:HOLD-1": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "force_n",
+      "engineering:CLAMP-1"
+     ]
+    ]
+   },
+   "manufacturing:PLAN-1": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_REVIEW",
+      "H2",
+      "force_n",
+      "manufacturing:HOLD-1"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": []
+ },
+ {
+  "id": "HOLD-029",
+  "title": "Identity, authority, revision and link in one transaction",
+  "category": "multi_edit",
+  "why": "After all four edits the alias is confirmed and the specification is controlling, so only its changed limit counts, at severity 1. The new fixture link watches an unchanged height, which is a severity 0 note.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "registry:SPEC-4",
+      "source": "registry",
+      "type": "specification"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-4",
+      "revision": "A",
+      "properties": {
+       "limit_c": 80
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:FIXTURE-4",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:FIXTURE-4",
+      "revision": "A",
+      "properties": {
+       "height_mm": 25,
+       "color": "red"
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:BAKE-4",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:BAKE-4",
+      "revision": "A",
+      "properties": {
+       "time_min": 10
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "set_mapping",
+      "ref": "registry:STD-5",
+      "record": "registry:SPEC-4",
+      "state": "CANDIDATE"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "manufacturing:BAKE-4",
+      "target_ref": "registry:STD-5",
+      "policy": "FOLLOW",
+      "strength": "REVIEW",
+      "fields": [
+       "limit_c"
+      ],
+      "basis_revision": "A",
+      "requires_authority": true
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "engineering:FIXTURE-4",
+      "revision": "B",
+      "properties": {
+       "height_mm": 25,
+       "color": "green"
+      },
+      "state": "APPROVED"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "registry:SPEC-4",
+     "revision": "B",
+     "properties": {
+      "limit_c": 90
+     },
+     "state": "APPROVED"
+    },
+    {
+     "kind": "set_mapping",
+     "ref": "registry:STD-5",
+     "record": "registry:SPEC-4",
+     "state": "CONFIRMED"
+    },
+    {
+     "kind": "set_authority",
+     "record": "registry:SPEC-4",
+     "authority": "CONTROLLING"
+    },
+    {
+     "kind": "add_link",
+     "link": "H2",
+     "dependent": "manufacturing:BAKE-4",
+     "target_ref": "engineering:FIXTURE-4",
+     "policy": "FOLLOW",
+     "strength": "STRICT",
+     "fields": [
+      "height_mm"
+     ],
+     "basis_revision": "A"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "registry:SPEC-4": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:FIXTURE-4": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "manufacturing:BAKE-4": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "FIELD_CHANGED",
+      "H1",
+      "limit_c",
+      "registry:SPEC-4"
+     ],
+     [
+      "REVISION_NOT_RELEVANT",
+      "H2",
+      "*",
+      "engineering:FIXTURE-4"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "registry:SPEC-4",
+   "manufacturing:BAKE-4"
+  ]
+ },
+ {
+  "id": "HOLD-030",
+  "title": "Unknown and named impact travel side by side",
+  "category": "unknown_star_flow",
+  "why": "The manifold has * at severity 1 and flow_lpm at severity 2. The instruction watches flow_lpm and torque_nm, so it holds flow_lpm at 2 and torque_nm at 1. The undeclared plan gets both names at severity 1, the torque check only torque_nm.",
+  "viewer": [
+   "public"
+  ],
+  "base": [
+   {
+    "known": "2026-01-05",
+    "events": [
+     {
+      "kind": "add_record",
+      "record": "engineering:PORT-1",
+      "source": "engineering",
+      "type": "part"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:PORT-1",
+      "revision": "A",
+      "properties": {
+       "size": 10
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "registry:SPEC-50",
+      "source": "registry",
+      "type": "specification"
+     },
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-50",
+      "revision": "A",
+      "properties": {
+       "flow_lpm": 5
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "engineering:MANIFOLD-1",
+      "source": "engineering",
+      "type": "assembly"
+     },
+     {
+      "kind": "add_revision",
+      "record": "engineering:MANIFOLD-1",
+      "revision": "A",
+      "properties": {
+       "flow_lpm": 5,
+       "torque_nm": 9
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:WI-800",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:WI-800",
+      "revision": "A",
+      "properties": {
+       "flow_lpm": 5,
+       "torque_nm": 9
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:PLAN-80",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:PLAN-80",
+      "revision": "A",
+      "properties": {
+       "shift": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_record",
+      "record": "manufacturing:TORQUE-80",
+      "source": "manufacturing",
+      "type": "work_instruction"
+     },
+     {
+      "kind": "add_revision",
+      "record": "manufacturing:TORQUE-80",
+      "revision": "A",
+      "properties": {
+       "level": 1
+      },
+      "state": "APPROVED"
+     },
+     {
+      "kind": "add_link",
+      "link": "H1",
+      "dependent": "engineering:MANIFOLD-1",
+      "target_ref": "engineering:PORT-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H2",
+      "dependent": "engineering:MANIFOLD-1",
+      "target_ref": "registry:SPEC-50",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "flow_lpm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H3",
+      "dependent": "manufacturing:WI-800",
+      "target_ref": "engineering:MANIFOLD-1",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "flow_lpm",
+       "torque_nm"
+      ],
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H4",
+      "dependent": "manufacturing:PLAN-80",
+      "target_ref": "manufacturing:WI-800",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "basis_revision": "A"
+     },
+     {
+      "kind": "add_link",
+      "link": "H5",
+      "dependent": "manufacturing:TORQUE-80",
+      "target_ref": "manufacturing:WI-800",
+      "policy": "FOLLOW",
+      "strength": "STRICT",
+      "fields": [
+       "torque_nm"
+      ],
+      "basis_revision": "A"
+     }
+    ]
+   },
+   {
+    "known": "2026-01-18",
+    "events": [
+     {
+      "kind": "add_revision",
+      "record": "registry:SPEC-50",
+      "revision": "B",
+      "properties": {
+       "flow_lpm": 6
+      },
+      "state": "APPROVED"
+     }
+    ]
+   }
+  ],
+  "change": {
+   "known": "2026-02-10",
+   "events": [
+    {
+     "kind": "add_revision",
+     "record": "engineering:PORT-1",
+     "revision": "B",
+     "properties": {
+      "size": 12
+     },
+     "state": "APPROVED"
+    }
+   ]
+  },
+  "view": null,
+  "expected": {
+   "engineering:PORT-1": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "registry:SPEC-50": {
+    "status": 0,
+    "revision": "B",
+    "reasons": []
+   },
+   "engineering:MANIFOLD-1": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "UNKNOWN_FIELDS",
+      "H1",
+      "*",
+      "engineering:PORT-1"
+     ],
+     [
+      "FIELD_CHANGED",
+      "H2",
+      "flow_lpm",
+      "registry:SPEC-50"
+     ]
+    ]
+   },
+   "manufacturing:WI-800": {
+    "status": 2,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_OUTDATED",
+      "H3",
+      "flow_lpm",
+      "engineering:MANIFOLD-1"
+     ],
+     [
+      "UPSTREAM_REVIEW",
+      "H3",
+      "*",
+      "engineering:MANIFOLD-1"
+     ]
+    ]
+   },
+   "manufacturing:PLAN-80": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_OUTDATED",
+      "H4",
+      "flow_lpm",
+      "manufacturing:WI-800"
+     ],
+     [
+      "UPSTREAM_REVIEW",
+      "H4",
+      "torque_nm",
+      "manufacturing:WI-800"
+     ]
+    ]
+   },
+   "manufacturing:TORQUE-80": {
+    "status": 1,
+    "revision": "A",
+    "reasons": [
+     [
+      "UPSTREAM_REVIEW",
+      "H5",
+      "torque_nm",
+      "manufacturing:WI-800"
+     ]
+    ]
+   }
+  },
+  "expected_absent": [],
+  "evidence_path": [
+   "engineering:PORT-1",
+   "engineering:MANIFOLD-1",
+   "manufacturing:WI-800",
+   "manufacturing:TORQUE-80"
+  ]
+ }
+]

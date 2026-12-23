@@ -1,0 +1,9 @@
+[
+ {"name": "approve-b", "title": "Approve bracket revision B (40 to 45 mm)", "known": "2026-02-02",
+  "events": [{"kind": "set_revision_state", "record": "engineering:BRACKET-001", "revision": "B", "state": "APPROVED"}]},
+ {"name": "retire-a", "title": "Retire bracket revision A", "known": "2026-03-02",
+  "events": [{"kind": "set_revision_state", "record": "engineering:BRACKET-001", "revision": "A", "state": "RETIRED"}]},
+ {"name": "new-layout", "title": "Change only the layout of the release standard", "known": "2026-03-16",
+  "events": [{"kind": "add_revision", "record": "registry:STANDARD-100", "revision": "4", "state": "APPROVED",
+              "properties": {"signatures": 2, "layout": "two columns"}}]}
+]

@@ -1,0 +1,8 @@
+{
+ "note": "The local identity table. It belongs to this project, not to any source.",
+ "mappings": [
+  {"ref": "shop-code:DWG/BR-1", "record": "engineering:DRAWING-001", "state": "CONFIRMED", "note": "Matched by drawing number on the title block"},
+  {"ref": "shop-code:PN/BR-1", "record": "engineering:BRACKET-001", "state": "CONFIRMED", "note": "Matched by part number"},
+  {"ref": "shop-code:BRKT 001?", "record": "engineering:BRACKET-001", "state": "CANDIDATE", "note": "Similar name only"}
+ ]
+}

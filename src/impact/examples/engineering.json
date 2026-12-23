@@ -1,0 +1,29 @@
+{
+ "note": "Synthetic data. No real part, customer or company.",
+ "exported": "2026-01-05",
+ "items": [
+  {"number": "BRACKET-001", "category": "part", "title": "Mounting bracket", "revisions": [
+   {"rev": "A", "status": "released", "date": "2025-06-02",
+    "characteristics": {"hole_spacing_mm": 40, "thickness_mm": 3, "finish": "clear anodize", "label": "BR-1 rev A"}},
+   {"rev": "B", "status": "in_work", "date": "2026-01-05",
+    "characteristics": {"hole_spacing_mm": 45, "thickness_mm": 3, "finish": "clear anodize", "label": "BR-1 rev B"}}]},
+  {"number": "DRAWING-001", "category": "drawing", "title": "Bracket drawing", "revisions": [
+   {"rev": "1", "status": "released", "date": "2025-06-02", "characteristics": {"hole_spacing_mm": 40, "sheets": 2}}]},
+  {"number": "ASSEMBLY-A", "category": "assembly", "title": "Frame, follows the latest bracket", "revisions": [
+   {"rev": "1", "status": "released", "date": "2025-07-01", "characteristics": {"mass_kg": 2.4}}]},
+  {"number": "ASSEMBLY-B", "category": "assembly", "title": "Field frame, pinned to bracket A", "revisions": [
+   {"rev": "1", "status": "released", "date": "2025-07-01", "characteristics": {"mass_kg": 2.4}}]},
+  {"number": "SHIM-004", "category": "part", "title": "Shim, matches bracket thickness", "revisions": [
+   {"rev": "A", "status": "released", "date": "2025-06-10", "characteristics": {"thickness_mm": 3}}]}
+ ],
+ "uses": [
+  {"parent": "DRAWING-001", "child": "BRACKET-001", "relation": "describes", "revision_rule": "latest",
+   "characteristics": ["hole_spacing_mm"], "checked_at": "A"},
+  {"parent": "ASSEMBLY-A", "child": "BRACKET-001", "relation": "contains", "revision_rule": "latest",
+   "characteristics": ["hole_spacing_mm"], "checked_at": "A"},
+  {"parent": "ASSEMBLY-B", "child": "BRACKET-001", "relation": "contains", "revision_rule": "exact",
+   "child_revision": "A", "characteristics": ["hole_spacing_mm"], "checked_at": "A"},
+  {"parent": "SHIM-004", "child": "BRACKET-001", "relation": "fits", "revision_rule": "latest",
+   "characteristics": ["thickness_mm"], "checked_at": "A"}
+ ]
+}

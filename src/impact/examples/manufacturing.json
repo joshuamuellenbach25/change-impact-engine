@@ -1,0 +1,32 @@
+{
+ "note": "Synthetic data. No real part, customer or company.",
+ "exported": "2026-01-05",
+ "documents": [
+  {"doc": "INSTRUCTION-010", "kind": "work_instruction", "title": "Drill the bracket", "versions": [
+   {"version": "1", "state": "effective", "from": "2025-06-09", "settings": {"hole_spacing_mm": 40, "drill_mm": 6}}],
+   "references": [{"code": "DWG/BR-1", "why": "built_from", "settings": ["hole_spacing_mm"], "validated_with": "1"}]},
+  {"doc": "INSPECTION-020", "kind": "inspection_plan", "title": "Check hole spacing", "versions": [
+   {"version": "1", "state": "effective", "from": "2025-06-12", "settings": {"hole_spacing_mm": 40, "sample": 5}}],
+   "references": [{"code": "INSTRUCTION-010", "why": "verifies", "settings": ["hole_spacing_mm"], "validated_with": "1"}]},
+  {"doc": "FINISH-CHECK-030", "kind": "inspection_plan", "title": "Independent finish check", "measured_directly": true, "versions": [
+   {"version": "1", "state": "effective", "from": "2025-06-12", "settings": {"finish": "clear anodize"}}],
+   "references": [{"code": "PN/BR-1", "why": "verifies", "settings": ["finish"], "validated_with": "A"}]},
+  {"doc": "BRACKET-001", "kind": "shop_tool", "title": "Tool rack bracket, same name but unrelated", "versions": [
+   {"version": "1", "state": "effective", "from": "2025-03-03", "settings": {"hole_spacing_mm": 60}}], "references": []},
+  {"doc": "RACK-LAYOUT-005", "kind": "work_instruction", "title": "Tool rack layout", "versions": [
+   {"version": "1", "state": "effective", "from": "2025-03-04", "settings": {"rows": 3}}],
+   "references": [{"code": "BRACKET-001", "why": "built_from", "settings": ["hole_spacing_mm"], "validated_with": "1"}]},
+  {"doc": "GAUGE-REPORT-040", "kind": "test_report", "title": "Gauge report for an unclear part code", "versions": [
+   {"version": "1", "state": "effective", "from": "2025-08-01", "settings": {"result": "pass"}}],
+   "references": [{"code": "BRKT 001?", "why": "tests", "settings": ["hole_spacing_mm"], "validated_with": "A"}]},
+  {"doc": "PACKING-050", "kind": "work_instruction", "title": "Packing, nobody recorded what was checked", "versions": [
+   {"version": "1", "state": "effective", "from": "2025-08-04", "settings": {"tray": "T2"}}],
+   "references": [{"code": "PN/BR-1", "why": "built_from", "settings": ["thickness_mm"]}]},
+  {"doc": "SETUP-060", "kind": "work_instruction", "title": "Machine setup, cites the first-piece report", "versions": [
+   {"version": "1", "state": "effective", "from": "2025-08-11", "settings": {"offset_mm": 1}}],
+   "references": [{"code": "FIRST-PIECE-061", "why": "justified_by", "settings": ["offset_mm"], "validated_with": "1"}]},
+  {"doc": "FIRST-PIECE-061", "kind": "test_report", "title": "First-piece report, cites the machine setup", "versions": [
+   {"version": "1", "state": "effective", "from": "2025-08-11", "settings": {"offset_mm": 1}}],
+   "references": [{"code": "SETUP-060", "why": "justified_by", "settings": ["offset_mm"], "validated_with": "1"}]}
+ ]
+}

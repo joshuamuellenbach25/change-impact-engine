@@ -1,0 +1,1332 @@
+{
+ "title": "Measured on 2026-12-22, run 7b503d15",
+ "notes": [
+  "39,060 of 39,060 planned trials, 0 wrong answers, 1,746 workloads also checked by the independent solver.",
+  "Each workload was timed three times for each strategy. The repeat with the middle time stands for it. 0 blocks failed and the study was resumed 0 times.",
+  "One processor core of a shared server, synthetic graphs. A ratio below 1 is faster. Brackets hold 95 percent intervals over whole graphs."
+ ],
+ "rows": [
+  {
+   "strategy": "A  Full recomputation",
+   "samples": 910,
+   "median_ms": 112.7079,
+   "p95_ms": 3150.2894,
+   "full": "100.0%",
+   "against_a": "1.000 (1.000 to 1.000)",
+   "against_b": "8.165 (7.133 to 9.227)",
+   "against_best": "8.196 (7.179 to 9.431)",
+   "regret_ms": 68.3343,
+   "errors": 0
+  },
+  {
+   "strategy": "B  Always incremental",
+   "samples": 910,
+   "median_ms": 15.7061,
+   "p95_ms": 1718.3665,
+   "full": "0.0%",
+   "against_a": "0.122 (0.108 to 0.139)",
+   "against_b": "1.000 (1.000 to 1.000)",
+   "against_best": "1.004 (1.003 to 1.005)",
+   "regret_ms": 0.0,
+   "errors": 0
+  },
+  {
+   "strategy": "C  Fixed threshold",
+   "samples": 910,
+   "median_ms": 16.3975,
+   "p95_ms": 1710.8393,
+   "full": "3.1%",
+   "against_a": "0.128 (0.111 to 0.148)",
+   "against_b": "1.042 (1.021 to 1.066)",
+   "against_best": "1.046 (1.025 to 1.070)",
+   "regret_ms": 0.0236,
+   "errors": 0
+  },
+  {
+   "strategy": "D  Bounded exploration",
+   "samples": 910,
+   "median_ms": 16.208,
+   "p95_ms": 1835.3432,
+   "full": "9.7%",
+   "against_a": "0.133 (0.116 to 0.151)",
+   "against_b": "1.087 (1.054 to 1.127)",
+   "against_best": "1.091 (1.060 to 1.136)",
+   "regret_ms": 0.0273,
+   "errors": 0
+  },
+  {
+   "strategy": "E  Adaptive switching",
+   "samples": 910,
+   "median_ms": 16.4242,
+   "p95_ms": 2018.6836,
+   "full": "15.2%",
+   "against_a": "0.139 (0.122 to 0.156)",
+   "against_b": "1.131 (1.086 to 1.179)",
+   "against_best": "1.135 (1.091 to 1.181)",
+   "regret_ms": 0.0348,
+   "errors": 0
+  },
+  {
+   "strategy": "F  Learned cost prediction",
+   "samples": 910,
+   "median_ms": 16.2409,
+   "p95_ms": 1686.8716,
+   "full": "5.4%",
+   "against_a": "0.134 (0.117 to 0.153)",
+   "against_b": "1.090 (1.079 to 1.101)",
+   "against_best": "1.094 (1.083 to 1.108)",
+   "regret_ms": 0.1482,
+   "errors": 0
+  }
+ ],
+ "sections": [
+  {
+   "title": "Planned impact shares, all sizes",
+   "columns": [
+    {
+     "key": "strategy",
+     "text": "Strategy",
+     "number": false
+    },
+    {
+     "key": "samples",
+     "text": "Workloads",
+     "number": true
+    },
+    {
+     "key": "median_ms",
+     "text": "Median, ms",
+     "number": true
+    },
+    {
+     "key": "p95_ms",
+     "text": "p95, ms",
+     "number": true
+    },
+    {
+     "key": "full",
+     "text": "Ended in a full rebuild",
+     "number": true
+    },
+    {
+     "key": "against_a",
+     "text": "Time against A",
+     "number": true
+    },
+    {
+     "key": "against_b",
+     "text": "Time against B",
+     "number": true
+    },
+    {
+     "key": "against_best",
+     "text": "Time against the better one",
+     "number": true
+    },
+    {
+     "key": "regret_ms",
+     "text": "Median regret, ms",
+     "number": true
+    },
+    {
+     "key": "errors",
+     "text": "Wrong answers",
+     "number": true
+    }
+   ],
+   "rows": [
+    {
+     "strategy": "A  Full recomputation",
+     "samples": 910,
+     "median_ms": 112.7079,
+     "p95_ms": 3150.2894,
+     "full": "100.0%",
+     "against_a": "1.000 (1.000 to 1.000)",
+     "against_b": "8.165 (7.133 to 9.227)",
+     "against_best": "8.196 (7.179 to 9.431)",
+     "regret_ms": 68.3343,
+     "errors": 0
+    },
+    {
+     "strategy": "B  Always incremental",
+     "samples": 910,
+     "median_ms": 15.7061,
+     "p95_ms": 1718.3665,
+     "full": "0.0%",
+     "against_a": "0.122 (0.108 to 0.139)",
+     "against_b": "1.000 (1.000 to 1.000)",
+     "against_best": "1.004 (1.003 to 1.005)",
+     "regret_ms": 0.0,
+     "errors": 0
+    },
+    {
+     "strategy": "C  Fixed threshold",
+     "samples": 910,
+     "median_ms": 16.3975,
+     "p95_ms": 1710.8393,
+     "full": "3.1%",
+     "against_a": "0.128 (0.111 to 0.148)",
+     "against_b": "1.042 (1.021 to 1.066)",
+     "against_best": "1.046 (1.025 to 1.070)",
+     "regret_ms": 0.0236,
+     "errors": 0
+    },
+    {
+     "strategy": "D  Bounded exploration",
+     "samples": 910,
+     "median_ms": 16.208,
+     "p95_ms": 1835.3432,
+     "full": "9.7%",
+     "against_a": "0.133 (0.116 to 0.151)",
+     "against_b": "1.087 (1.054 to 1.127)",
+     "against_best": "1.091 (1.060 to 1.136)",
+     "regret_ms": 0.0273,
+     "errors": 0
+    },
+    {
+     "strategy": "E  Adaptive switching",
+     "samples": 910,
+     "median_ms": 16.4242,
+     "p95_ms": 2018.6836,
+     "full": "15.2%",
+     "against_a": "0.139 (0.122 to 0.156)",
+     "against_b": "1.131 (1.086 to 1.179)",
+     "against_best": "1.135 (1.091 to 1.181)",
+     "regret_ms": 0.0348,
+     "errors": 0
+    },
+    {
+     "strategy": "F  Learned cost prediction",
+     "samples": 910,
+     "median_ms": 16.2409,
+     "p95_ms": 1686.8716,
+     "full": "5.4%",
+     "against_a": "0.134 (0.117 to 0.153)",
+     "against_b": "1.090 (1.079 to 1.101)",
+     "against_best": "1.094 (1.083 to 1.108)",
+     "regret_ms": 0.1482,
+     "errors": 0
+    }
+   ]
+  },
+  {
+   "title": "Streams of mixed edits",
+   "columns": [
+    {
+     "key": "strategy",
+     "text": "Strategy",
+     "number": false
+    },
+    {
+     "key": "samples",
+     "text": "Workloads",
+     "number": true
+    },
+    {
+     "key": "median_ms",
+     "text": "Median, ms",
+     "number": true
+    },
+    {
+     "key": "p95_ms",
+     "text": "p95, ms",
+     "number": true
+    },
+    {
+     "key": "full",
+     "text": "Ended in a full rebuild",
+     "number": true
+    },
+    {
+     "key": "against_a",
+     "text": "Time against A",
+     "number": true
+    },
+    {
+     "key": "against_b",
+     "text": "Time against B",
+     "number": true
+    },
+    {
+     "key": "against_best",
+     "text": "Time against the better one",
+     "number": true
+    },
+    {
+     "key": "regret_ms",
+     "text": "Median regret, ms",
+     "number": true
+    },
+    {
+     "key": "errors",
+     "text": "Wrong answers",
+     "number": true
+    }
+   ],
+   "rows": [
+    {
+     "strategy": "A  Full recomputation",
+     "samples": 1260,
+     "median_ms": 77.6166,
+     "p95_ms": 2043.8733,
+     "full": "100.0%",
+     "against_a": "1.000 (1.000 to 1.000)",
+     "against_b": "163.575 (113.920 to 232.192)",
+     "against_best": "163.575 (111.608 to 239.035)",
+     "regret_ms": 75.5004,
+     "errors": 0
+    },
+    {
+     "strategy": "B  Always incremental",
+     "samples": 1260,
+     "median_ms": 0.2889,
+     "p95_ms": 59.0232,
+     "full": "0.0%",
+     "against_a": "0.006 (0.004 to 0.009)",
+     "against_b": "1.000 (1.000 to 1.000)",
+     "against_best": "1.000 (1.000 to 1.000)",
+     "regret_ms": 0.0,
+     "errors": 0
+    },
+    {
+     "strategy": "C  Fixed threshold",
+     "samples": 1260,
+     "median_ms": 0.3053,
+     "p95_ms": 58.3859,
+     "full": "0.7%",
+     "against_a": "0.006 (0.004 to 0.009)",
+     "against_b": "1.054 (1.042 to 1.068)",
+     "against_best": "1.054 (1.042 to 1.068)",
+     "regret_ms": 0.0127,
+     "errors": 0
+    },
+    {
+     "strategy": "D  Bounded exploration",
+     "samples": 1260,
+     "median_ms": 0.2997,
+     "p95_ms": 59.2308,
+     "full": "0.0%",
+     "against_a": "0.006 (0.004 to 0.009)",
+     "against_b": "1.034 (1.031 to 1.038)",
+     "against_best": "1.034 (1.031 to 1.038)",
+     "regret_ms": 0.0113,
+     "errors": 0
+    },
+    {
+     "strategy": "E  Adaptive switching",
+     "samples": 1260,
+     "median_ms": 0.305,
+     "p95_ms": 58.7638,
+     "full": "0.0%",
+     "against_a": "0.006 (0.004 to 0.009)",
+     "against_b": "1.039 (1.035 to 1.043)",
+     "against_best": "1.039 (1.035 to 1.043)",
+     "regret_ms": 0.0136,
+     "errors": 0
+    },
+    {
+     "strategy": "F  Learned cost prediction",
+     "samples": 1260,
+     "median_ms": 0.4255,
+     "p95_ms": 59.0654,
+     "full": "0.0%",
+     "against_a": "0.009 (0.006 to 0.012)",
+     "against_b": "1.402 (1.384 to 1.422)",
+     "against_best": "1.402 (1.383 to 1.423)",
+     "regret_ms": 0.1362,
+     "errors": 0
+    }
+   ]
+  },
+  {
+   "title": "Planned impact shares, 1,000 records",
+   "columns": [
+    {
+     "key": "strategy",
+     "text": "Strategy",
+     "number": false
+    },
+    {
+     "key": "samples",
+     "text": "Workloads",
+     "number": true
+    },
+    {
+     "key": "median_ms",
+     "text": "Median, ms",
+     "number": true
+    },
+    {
+     "key": "p95_ms",
+     "text": "p95, ms",
+     "number": true
+    },
+    {
+     "key": "full",
+     "text": "Ended in a full rebuild",
+     "number": true
+    },
+    {
+     "key": "against_a",
+     "text": "Time against A",
+     "number": true
+    },
+    {
+     "key": "against_b",
+     "text": "Time against B",
+     "number": true
+    },
+    {
+     "key": "against_best",
+     "text": "Time against the better one",
+     "number": true
+    },
+    {
+     "key": "regret_ms",
+     "text": "Median regret, ms",
+     "number": true
+    },
+    {
+     "key": "errors",
+     "text": "Wrong answers",
+     "number": true
+    }
+   ],
+   "rows": [
+    {
+     "strategy": "A  Full recomputation",
+     "samples": 280,
+     "median_ms": 9.0741,
+     "p95_ms": 19.3189,
+     "full": "100.0%",
+     "against_a": "1.000 (1.000 to 1.000)",
+     "against_b": "3.284 (3.134 to 3.466)",
+     "against_best": "3.321 (3.180 to 3.482)",
+     "regret_ms": 4.0413,
+     "errors": 0
+    },
+    {
+     "strategy": "B  Always incremental",
+     "samples": 280,
+     "median_ms": 3.41,
+     "p95_ms": 19.9337,
+     "full": "0.0%",
+     "against_a": "0.304 (0.290 to 0.320)",
+     "against_b": "1.000 (1.000 to 1.000)",
+     "against_best": "1.011 (1.009 to 1.014)",
+     "regret_ms": 0.0,
+     "errors": 0
+    },
+    {
+     "strategy": "C  Fixed threshold",
+     "samples": 280,
+     "median_ms": 4.0192,
+     "p95_ms": 20.3864,
+     "full": "10.0%",
+     "against_a": "0.340 (0.318 to 0.364)",
+     "against_b": "1.116 (1.053 to 1.196)",
+     "against_best": "1.129 (1.063 to 1.204)",
+     "regret_ms": 0.0295,
+     "errors": 0
+    },
+    {
+     "strategy": "D  Bounded exploration",
+     "samples": 280,
+     "median_ms": 3.395,
+     "p95_ms": 20.3074,
+     "full": "0.4%",
+     "against_a": "0.309 (0.295 to 0.325)",
+     "against_b": "1.016 (1.009 to 1.025)",
+     "against_best": "1.027 (1.021 to 1.036)",
+     "regret_ms": 0.0165,
+     "errors": 0
+    },
+    {
+     "strategy": "E  Adaptive switching",
+     "samples": 280,
+     "median_ms": 3.4071,
+     "p95_ms": 20.4199,
+     "full": "0.0%",
+     "against_a": "0.310 (0.294 to 0.325)",
+     "against_b": "1.017 (1.013 to 1.021)",
+     "against_best": "1.028 (1.024 to 1.033)",
+     "regret_ms": 0.0221,
+     "errors": 0
+    },
+    {
+     "strategy": "F  Learned cost prediction",
+     "samples": 280,
+     "median_ms": 3.5803,
+     "p95_ms": 20.3207,
+     "full": "9.6%",
+     "against_a": "0.345 (0.326 to 0.364)",
+     "against_b": "1.133 (1.120 to 1.148)",
+     "against_best": "1.146 (1.132 to 1.162)",
+     "regret_ms": 0.1359,
+     "errors": 0
+    }
+   ]
+  },
+  {
+   "title": "Planned impact shares, 10,000 records",
+   "columns": [
+    {
+     "key": "strategy",
+     "text": "Strategy",
+     "number": false
+    },
+    {
+     "key": "samples",
+     "text": "Workloads",
+     "number": true
+    },
+    {
+     "key": "median_ms",
+     "text": "Median, ms",
+     "number": true
+    },
+    {
+     "key": "p95_ms",
+     "text": "p95, ms",
+     "number": true
+    },
+    {
+     "key": "full",
+     "text": "Ended in a full rebuild",
+     "number": true
+    },
+    {
+     "key": "against_a",
+     "text": "Time against A",
+     "number": true
+    },
+    {
+     "key": "against_b",
+     "text": "Time against B",
+     "number": true
+    },
+    {
+     "key": "against_best",
+     "text": "Time against the better one",
+     "number": true
+    },
+    {
+     "key": "regret_ms",
+     "text": "Median regret, ms",
+     "number": true
+    },
+    {
+     "key": "errors",
+     "text": "Wrong answers",
+     "number": true
+    }
+   ],
+   "rows": [
+    {
+     "strategy": "A  Full recomputation",
+     "samples": 315,
+     "median_ms": 104.5751,
+     "p95_ms": 278.931,
+     "full": "100.0%",
+     "against_a": "1.000 (1.000 to 1.000)",
+     "against_b": "8.856 (8.323 to 9.565)",
+     "against_best": "8.864 (8.360 to 9.501)",
+     "regret_ms": 66.3567,
+     "errors": 0
+    },
+    {
+     "strategy": "B  Always incremental",
+     "samples": 315,
+     "median_ms": 18.7473,
+     "p95_ms": 210.954,
+     "full": "0.0%",
+     "against_a": "0.113 (0.105 to 0.121)",
+     "against_b": "1.000 (1.000 to 1.000)",
+     "against_best": "1.001 (1.000 to 1.002)",
+     "regret_ms": 0.0,
+     "errors": 0
+    },
+    {
+     "strategy": "C  Fixed threshold",
+     "samples": 315,
+     "median_ms": 18.1166,
+     "p95_ms": 216.5614,
+     "full": "0.0%",
+     "against_a": "0.114 (0.107 to 0.122)",
+     "against_b": "1.013 (1.007 to 1.020)",
+     "against_best": "1.014 (1.008 to 1.021)",
+     "regret_ms": 0.0175,
+     "errors": 0
+    },
+    {
+     "strategy": "D  Bounded exploration",
+     "samples": 315,
+     "median_ms": 21.2029,
+     "p95_ms": 221.7222,
+     "full": "17.1%",
+     "against_a": "0.125 (0.113 to 0.139)",
+     "against_b": "1.109 (1.060 to 1.163)",
+     "against_best": "1.110 (1.061 to 1.163)",
+     "regret_ms": 0.0227,
+     "errors": 0
+    },
+    {
+     "strategy": "E  Adaptive switching",
+     "samples": 315,
+     "median_ms": 21.6144,
+     "p95_ms": 224.9214,
+     "full": "19.7%",
+     "against_a": "0.126 (0.114 to 0.140)",
+     "against_b": "1.120 (1.070 to 1.179)",
+     "against_best": "1.121 (1.067 to 1.181)",
+     "regret_ms": 0.0445,
+     "errors": 0
+    },
+    {
+     "strategy": "F  Learned cost prediction",
+     "samples": 315,
+     "median_ms": 18.4291,
+     "p95_ms": 233.2371,
+     "full": "7.0%",
+     "against_a": "0.126 (0.117 to 0.134)",
+     "against_b": "1.111 (1.096 to 1.131)",
+     "against_best": "1.112 (1.097 to 1.131)",
+     "regret_ms": 0.1548,
+     "errors": 0
+    }
+   ]
+  },
+  {
+   "title": "Planned impact shares, 100,000 records",
+   "columns": [
+    {
+     "key": "strategy",
+     "text": "Strategy",
+     "number": false
+    },
+    {
+     "key": "samples",
+     "text": "Workloads",
+     "number": true
+    },
+    {
+     "key": "median_ms",
+     "text": "Median, ms",
+     "number": true
+    },
+    {
+     "key": "p95_ms",
+     "text": "p95, ms",
+     "number": true
+    },
+    {
+     "key": "full",
+     "text": "Ended in a full rebuild",
+     "number": true
+    },
+    {
+     "key": "against_a",
+     "text": "Time against A",
+     "number": true
+    },
+    {
+     "key": "against_b",
+     "text": "Time against B",
+     "number": true
+    },
+    {
+     "key": "against_best",
+     "text": "Time against the better one",
+     "number": true
+    },
+    {
+     "key": "regret_ms",
+     "text": "Median regret, ms",
+     "number": true
+    },
+    {
+     "key": "errors",
+     "text": "Wrong answers",
+     "number": true
+    }
+   ],
+   "rows": [
+    {
+     "strategy": "A  Full recomputation",
+     "samples": 315,
+     "median_ms": 1713.1411,
+     "p95_ms": 3642.0228,
+     "full": "100.0%",
+     "against_a": "1.000 (1.000 to 1.000)",
+     "against_b": "16.915 (15.997 to 18.030)",
+     "against_best": "16.915 (16.048 to 17.962)",
+     "regret_ms": 1230.4723,
+     "errors": 0
+    },
+    {
+     "strategy": "B  Always incremental",
+     "samples": 315,
+     "median_ms": 199.0312,
+     "p95_ms": 2346.2728,
+     "full": "0.0%",
+     "against_a": "0.059 (0.055 to 0.063)",
+     "against_b": "1.000 (1.000 to 1.000)",
+     "against_best": "1.000 (1.000 to 1.000)",
+     "regret_ms": 0.0,
+     "errors": 0
+    },
+    {
+     "strategy": "C  Fixed threshold",
+     "samples": 315,
+     "median_ms": 206.4874,
+     "p95_ms": 2301.5576,
+     "full": "0.0%",
+     "against_a": "0.060 (0.056 to 0.063)",
+     "against_b": "1.008 (1.001 to 1.013)",
+     "against_best": "1.008 (1.001 to 1.014)",
+     "regret_ms": 0.0247,
+     "errors": 0
+    },
+    {
+     "strategy": "D  Bounded exploration",
+     "samples": 315,
+     "median_ms": 230.8381,
+     "p95_ms": 2316.4438,
+     "full": "10.5%",
+     "against_a": "0.067 (0.060 to 0.075)",
+     "against_b": "1.133 (1.050 to 1.241)",
+     "against_best": "1.133 (1.050 to 1.234)",
+     "regret_ms": 0.1182,
+     "errors": 0
+    },
+    {
+     "strategy": "E  Adaptive switching",
+     "samples": 315,
+     "median_ms": 341.7918,
+     "p95_ms": 2582.0998,
+     "full": "24.1%",
+     "against_a": "0.074 (0.064 to 0.086)",
+     "against_b": "1.254 (1.148 to 1.385)",
+     "against_best": "1.254 (1.141 to 1.391)",
+     "regret_ms": 0.2283,
+     "errors": 0
+    },
+    {
+     "strategy": "F  Learned cost prediction",
+     "samples": 315,
+     "median_ms": 203.9947,
+     "p95_ms": 2385.034,
+     "full": "0.0%",
+     "against_a": "0.061 (0.057 to 0.065)",
+     "against_b": "1.033 (1.027 to 1.038)",
+     "against_best": "1.033 (1.027 to 1.038)",
+     "regret_ms": 0.167,
+     "errors": 0
+    }
+   ]
+  },
+  {
+   "title": "Planner decisions on planned impact shares",
+   "columns": [
+    {
+     "key": "strategy",
+     "text": "Strategy",
+     "number": false
+    },
+    {
+     "key": "accuracy",
+     "text": "Choice within 5% of the best",
+     "number": true
+    },
+    {
+     "key": "held_out",
+     "text": "Unseen shapes: time against the better one",
+     "number": true
+    },
+    {
+     "key": "large",
+     "text": "Half or more affected: time against B",
+     "number": true
+    },
+    {
+     "key": "switches",
+     "text": "Dropped work and rebuilt",
+     "number": true
+    },
+    {
+     "key": "won",
+     "text": "Of those, faster than B",
+     "number": true
+    }
+   ],
+   "rows": [
+    {
+     "strategy": "C  Fixed threshold",
+     "accuracy": "93.7% of 910",
+     "held_out": "1.094 (1.030 to 1.172)",
+     "large": "1.008 (1.002 to 1.014)",
+     "switches": 0,
+     "won": 0
+    },
+    {
+     "strategy": "D  Bounded exploration",
+     "accuracy": "88.3% of 910",
+     "held_out": "1.016 (1.010 to 1.025)",
+     "large": "1.050 (1.031 to 1.072)",
+     "switches": 88,
+     "won": 5
+    },
+    {
+     "strategy": "E  Adaptive switching",
+     "accuracy": "no single choice",
+     "held_out": "1.008 (1.003 to 1.012)",
+     "large": "1.097 (1.067 to 1.131)",
+     "switches": 138,
+     "won": 6
+    },
+    {
+     "strategy": "F  Learned cost prediction",
+     "accuracy": "92.8% of 910",
+     "held_out": "1.101 (1.077 to 1.130)",
+     "large": "1.028 (1.017 to 1.042)",
+     "switches": 0,
+     "won": 0
+    }
+   ]
+  },
+  {
+   "title": "Where full recomputation overtakes incremental work",
+   "columns": [
+    {
+     "key": "size",
+     "text": "Records",
+     "number": true
+    },
+    {
+     "key": "topology",
+     "text": "Graph shape",
+     "number": false
+    },
+    {
+     "key": "crossover",
+     "text": "Share of records affected",
+     "number": false
+    }
+   ],
+   "rows": [
+    {
+     "size": "1,000",
+     "topology": "chain",
+     "crossover": "none observed"
+    },
+    {
+     "size": "1,000",
+     "topology": "cyclic",
+     "crossover": "none observed"
+    },
+    {
+     "size": "1,000",
+     "topology": "dense",
+     "crossover": "between 75.00% and 100.00%"
+    },
+    {
+     "size": "1,000",
+     "topology": "diamond",
+     "crossover": "between 75.00% and 100.00%"
+    },
+    {
+     "size": "1,000",
+     "topology": "hub",
+     "crossover": "between 75.00% and 100.00%"
+    },
+    {
+     "size": "1,000",
+     "topology": "nested",
+     "crossover": "between 75.00% and 100.00%"
+    },
+    {
+     "size": "1,000",
+     "topology": "sparse",
+     "crossover": "between 75.00% and 100.00%"
+    },
+    {
+     "size": "10,000",
+     "topology": "chain",
+     "crossover": "none observed"
+    },
+    {
+     "size": "10,000",
+     "topology": "cyclic",
+     "crossover": "none observed"
+    },
+    {
+     "size": "10,000",
+     "topology": "dense",
+     "crossover": "none observed"
+    },
+    {
+     "size": "10,000",
+     "topology": "diamond",
+     "crossover": "none observed"
+    },
+    {
+     "size": "10,000",
+     "topology": "hub",
+     "crossover": "none observed"
+    },
+    {
+     "size": "10,000",
+     "topology": "nested",
+     "crossover": "none observed"
+    },
+    {
+     "size": "10,000",
+     "topology": "sparse",
+     "crossover": "none observed"
+    },
+    {
+     "size": "100,000",
+     "topology": "chain",
+     "crossover": "none observed"
+    },
+    {
+     "size": "100,000",
+     "topology": "cyclic",
+     "crossover": "none observed"
+    },
+    {
+     "size": "100,000",
+     "topology": "dense",
+     "crossover": "none observed"
+    },
+    {
+     "size": "100,000",
+     "topology": "diamond",
+     "crossover": "none observed"
+    },
+    {
+     "size": "100,000",
+     "topology": "hub",
+     "crossover": "none observed"
+    },
+    {
+     "size": "100,000",
+     "topology": "nested",
+     "crossover": "none observed"
+    },
+    {
+     "size": "100,000",
+     "topology": "sparse",
+     "crossover": "none observed"
+    }
+   ]
+  },
+  {
+   "title": "Twelve edits in a row, with and without loading the graph",
+   "columns": [
+    {
+     "key": "strategy",
+     "text": "Strategy",
+     "number": false
+    },
+    {
+     "key": "1000e",
+     "text": "1,000 records, ms",
+     "number": true
+    },
+    {
+     "key": "1000s",
+     "text": "1,000 records with setup, ms",
+     "number": true
+    },
+    {
+     "key": "10000e",
+     "text": "10,000 records, ms",
+     "number": true
+    },
+    {
+     "key": "10000s",
+     "text": "10,000 records with setup, ms",
+     "number": true
+    },
+    {
+     "key": "100000e",
+     "text": "100,000 records, ms",
+     "number": true
+    },
+    {
+     "key": "100000s",
+     "text": "100,000 records with setup, ms",
+     "number": true
+    }
+   ],
+   "rows": [
+    {
+     "strategy": "A  Full recomputation",
+     "1000e": 70.325,
+     "1000s": 123.715,
+     "10000e": 939.1657,
+     "10000s": 1480.8065,
+     "100000e": 16230.5524,
+     "100000s": 22700.022
+    },
+    {
+     "strategy": "B  Always incremental",
+     "1000e": 6.168,
+     "1000s": 59.558,
+     "10000e": 14.6822,
+     "10000s": 556.323,
+     "100000e": 36.3651,
+     "100000s": 6505.8347
+    },
+    {
+     "strategy": "C  Fixed threshold",
+     "1000e": 6.8501,
+     "1000s": 60.2401,
+     "10000e": 14.8082,
+     "10000s": 556.449,
+     "100000e": 38.2371,
+     "100000s": 6507.7067
+    },
+    {
+     "strategy": "D  Bounded exploration",
+     "1000e": 6.315,
+     "1000s": 59.705,
+     "10000e": 14.8948,
+     "10000s": 556.5356,
+     "100000e": 35.8364,
+     "100000s": 6505.306
+    },
+    {
+     "strategy": "E  Adaptive switching",
+     "1000e": 6.3936,
+     "1000s": 59.7836,
+     "10000e": 15.1124,
+     "10000s": 556.7532,
+     "100000e": 36.3275,
+     "100000s": 6505.7971
+    },
+    {
+     "strategy": "F  Learned cost prediction",
+     "1000e": 7.5967,
+     "1000s": 60.9867,
+     "10000e": 16.3758,
+     "10000s": 558.0166,
+     "100000e": 39.4884,
+     "100000s": 6508.958
+    }
+   ]
+  },
+  {
+   "title": "One thing changed at a time",
+   "columns": [
+    {
+     "key": "name",
+     "text": "Changed",
+     "number": false
+    },
+    {
+     "key": "time",
+     "text": "Time ratio, planned shares",
+     "number": true
+    },
+    {
+     "key": "small",
+     "text": "Time ratio, small edits",
+     "number": true
+    },
+    {
+     "key": "nodes",
+     "text": "Records evaluated, ratio",
+     "number": true
+    },
+    {
+     "key": "kept",
+     "text": "Meant to keep answers",
+     "number": false
+    },
+    {
+     "key": "wrong",
+     "text": "Wrong trials",
+     "number": true
+    }
+   ],
+   "rows": [
+    {
+     "name": "A frozen heap",
+     "time": "0.949 (0.926 to 0.969)",
+     "small": "not run",
+     "nodes": 1.0,
+     "kept": "yes",
+     "wrong": "0 of 252"
+    },
+    {
+     "name": "B frozen heap",
+     "time": "0.988 (0.979 to 0.997)",
+     "small": "not run",
+     "nodes": 1.0,
+     "kept": "yes",
+     "wrong": "0 of 252"
+    },
+    {
+     "name": "B no authority checks",
+     "time": "not run",
+     "small": "0.878 (0.817 to 0.936)",
+     "nodes": 0.867,
+     "kept": "no",
+     "wrong": "101 of 252"
+    },
+    {
+     "name": "B no cached reuse",
+     "time": "1.026 (1.004 to 1.058)",
+     "small": "2.142 (1.849 to 2.457)",
+     "nodes": 1.721,
+     "kept": "yes",
+     "wrong": "0 of 567"
+    },
+    {
+     "name": "B no field filter",
+     "time": "0.989 (0.980 to 0.996)",
+     "small": "1.575 (1.384 to 1.854)",
+     "nodes": 1.306,
+     "kept": "yes",
+     "wrong": "0 of 567"
+    },
+    {
+     "name": "B no mapping resolution",
+     "time": "not run",
+     "small": "0.992 (0.966 to 1.010)",
+     "nodes": 1.0,
+     "kept": "no",
+     "wrong": "142 of 252"
+    },
+    {
+     "name": "B no old edges",
+     "time": "not run",
+     "small": "0.973 (0.944 to 1.003)",
+     "nodes": 1.0,
+     "kept": "no",
+     "wrong": "44 of 252"
+    },
+    {
+     "name": "B no reverse index",
+     "time": "14.841 (13.389 to 16.870)",
+     "small": "6.273 (4.783 to 8.375)",
+     "nodes": 1.0,
+     "kept": "yes",
+     "wrong": "0 of 567"
+    },
+    {
+     "name": "B no revision awareness",
+     "time": "not run",
+     "small": "0.932 (0.855 to 1.013)",
+     "nodes": 0.95,
+     "kept": "no",
+     "wrong": "167 of 252"
+    },
+    {
+     "name": "D no probe reuse",
+     "time": "1.170 (1.144 to 1.198)",
+     "small": "not run",
+     "nodes": 1.081,
+     "kept": "yes",
+     "wrong": "0 of 252"
+    },
+    {
+     "name": "E no switching",
+     "time": "0.886 (0.815 to 0.955)",
+     "small": "not run",
+     "nodes": 0.812,
+     "kept": "yes",
+     "wrong": "0 of 252"
+    }
+   ]
+  },
+  {
+   "title": "Meaning, on the labeled cases",
+   "columns": [
+    {
+     "key": "name",
+     "text": "Method",
+     "number": false
+    },
+    {
+     "key": "correct",
+     "text": "Correct records",
+     "number": true
+    },
+    {
+     "key": "missed",
+     "text": "Missed",
+     "number": true
+    },
+    {
+     "key": "outdated",
+     "text": "Needless outdated",
+     "number": true
+    },
+    {
+     "key": "review",
+     "text": "Needless review",
+     "number": true
+    },
+    {
+     "key": "f1",
+     "text": "F1",
+     "number": true
+    }
+   ],
+   "rows": [
+    {
+     "name": "all connected",
+     "correct": "85 of 305",
+     "missed": 17,
+     "outdated": 0,
+     "review": 141,
+     "f1": 0.6291
+    },
+    {
+     "name": "engine",
+     "correct": "305 of 305",
+     "missed": 0,
+     "outdated": 0,
+     "review": 0,
+     "f1": 1.0
+    },
+    {
+     "name": "keyword match",
+     "correct": "76 of 305",
+     "missed": 137,
+     "outdated": 92,
+     "review": 0,
+     "f1": 0.1134
+    },
+    {
+     "name": "no authority checks",
+     "correct": "298 of 305",
+     "missed": 7,
+     "outdated": 0,
+     "review": 0,
+     "f1": 0.9763
+    },
+    {
+     "name": "no mapping resolution",
+     "correct": "303 of 305",
+     "missed": 1,
+     "outdated": 1,
+     "review": 0,
+     "f1": 0.9967
+    },
+    {
+     "name": "no old edges",
+     "correct": "301 of 305",
+     "missed": 0,
+     "outdated": 4,
+     "review": 0,
+     "f1": 0.9902
+    },
+    {
+     "name": "no revision awareness",
+     "correct": "198 of 305",
+     "missed": 102,
+     "outdated": 0,
+     "review": 3,
+     "f1": 0.4828
+    },
+    {
+     "name": "revision-blind walk",
+     "correct": "174 of 305",
+     "missed": 38,
+     "outdated": 93,
+     "review": 0,
+     "f1": 0.7559
+    }
+   ]
+  },
+  {
+   "title": "The same study run twice",
+   "columns": [
+    {
+     "key": "strategy",
+     "text": "Strategy",
+     "number": false
+    },
+    {
+     "key": "trials",
+     "text": "Workloads",
+     "number": true
+    },
+    {
+     "key": "same",
+     "text": "Same answer in both",
+     "number": true
+    },
+    {
+     "key": "p5",
+     "text": "Time ratio, 5th percentile",
+     "number": true
+    },
+    {
+     "key": "median",
+     "text": "Median",
+     "number": true
+    },
+    {
+     "key": "p95",
+     "text": "95th percentile",
+     "number": true
+    }
+   ],
+   "rows": [
+    {
+     "strategy": "A  Full recomputation",
+     "trials": 2170,
+     "same": 2170,
+     "p5": 0.858,
+     "median": 0.995,
+     "p95": 1.12
+    },
+    {
+     "strategy": "B  Always incremental",
+     "trials": 2170,
+     "same": 2170,
+     "p5": 0.901,
+     "median": 1.002,
+     "p95": 1.085
+    },
+    {
+     "strategy": "C  Fixed threshold",
+     "trials": 2170,
+     "same": 2170,
+     "p5": 0.909,
+     "median": 1.001,
+     "p95": 1.091
+    },
+    {
+     "strategy": "D  Bounded exploration",
+     "trials": 2170,
+     "same": 2170,
+     "p5": 0.909,
+     "median": 1.003,
+     "p95": 1.09
+    },
+    {
+     "strategy": "E  Adaptive switching",
+     "trials": 2170,
+     "same": 2170,
+     "p5": 0.905,
+     "median": 1.0,
+     "p95": 1.083
+    },
+    {
+     "strategy": "F  Learned cost prediction",
+     "trials": 2170,
+     "same": 2170,
+     "p5": 0.908,
+     "median": 1.002,
+     "p95": 1.093
+    }
+   ]
+  }
+ ]
+}
