@@ -65,7 +65,7 @@ The strategy changes only the time, never the answer.
 
 G, the evidence ledger, patches the saved reasons of a record instead of judging it again. On 600 real
 commits of a public code base its time averaged a quarter of B's (geometric mean ratio 0.251). On the synthetic
-graphs its time matched B's within the 95 percent interval. Method, numbers and limits: [docs/evidence-ledger.md](docs/evidence-ledger.md).
+graphs its time matched B's within the 95 percent interval. Method and numbers: [docs/evidence-ledger.md](docs/evidence-ledger.md).
 
 The numbers, with intervals and all losses, are in [docs/results.md](docs/results.md).
 

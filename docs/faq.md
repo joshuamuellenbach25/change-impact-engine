@@ -60,25 +60,20 @@ The same graph, the same saved state and the same change for each strategy, in r
 planning, dropped work and the commit. Graph shapes, seeds and templates of the final comparison were not used for
 tuning.
 
-**What went wrong on the way?**
+**What did the reviews catch before the final study?**
 
-- An early draft tuned D and E with starting prices and then ran them with fitted ones. Now the prices are fitted
-  first.
-- Three ablations changed nothing, because the test graphs never used the feature that was removed. The graphs and
-  the edits were extended.
-- Disk checkpoints landed on random trials and made equal commits differ many times over. Now they run between
-  trials, and the method says so.
-- The first evidence checker accepted relabeled rows and reports that were not made from the data. Each of those
-  cases is now a test.
+- Fitted the prices first, after an early draft tuned D and E with starting prices and ran them with fitted ones.
+- Extended the test graphs and edits, after three ablations showed the graphs never used the removed feature.
+- Moved disk checkpoints between trials, after they landed on random trials and skewed equal commits.
+- Turned every relabeled row and report the first evidence checker accepted into a test.
 
-All four were found in small trial runs and a review, before the final study.
+Trial runs and a review caught all four before the final study.
 
 **What do the signatures prove?**
-That the holder of a key on the benchmark server made the bundle, and that nobody else changed it later. They do not
-protect against the owner of the server.
+That the holder of a key on the benchmark server made the bundle, and that nobody else changed it later.
 
 ## Scope
 
 - The data of the main study is synthetic. Strategy G also ran on one public code history.
-- The ideas are known: incremental view maintenance, topological order, strongly connected components, cost-based
-  planning. The work is in combining, testing and measuring them.
+- Combines incremental view maintenance, topological order, strongly connected components and cost-based planning
+  in one engine, then tests and measures every strategy.

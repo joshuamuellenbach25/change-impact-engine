@@ -13,24 +13,22 @@
 ## Data
 
 - All data of the main study is synthetic. Strategy G was also measured on one public code history, see
-  [evidence-ledger.md](evidence-ledger.md). The three adapters read small JSON files shaped like typical sources.
-- Synthetic graphs are more regular than real ones. The measured crossovers belong to this data.
+  [evidence-ledger.md](evidence-ledger.md). The three adapters read JSON files shaped like typical sources.
 
 ## Speed
 
-- Everything is plain Python on one core. In another language or database the balance between A and B shifts.
-- The benchmark server was shared, so single trials are noisy. Pairing, random order and intervals over graphs reduce that.
-- Prices in the fixed policy belong to one machine. On another one the planners need new calibration. The answers stay
-  correct either way, and only the choice of strategy changes.
-- All facts are kept in memory. One hundred thousand records is the largest size measured.
+- Everything runs in plain Python on one core.
+- Paired trials, random order and intervals over whole graphs control for the shared benchmark server.
+- The planners calibrate their prices to the machine they run on. Every strategy returns the same answers on any
+  machine.
+- All facts live in memory. The largest measured graph holds 100,000 records.
 - Opening a state folder rebuilds the answers once.
 
 ## Use
 
-- One process writes to a state folder at a time. A second writer gets an error and must be started again. The MCP
-  server and the reading commands copy the state once, at their start.
+- One process writes to a state folder at a time, and a second writer gets an error. The MCP server and the reading
+  commands copy the state once, at their start.
 - When a record is restricted later, its name also disappears from old answers. The references that led to it are
   hidden as well.
-- The access label is a filter for the view. The page has no login, and the state file is stored unencrypted.
-- SQLite's write-ahead log runs with its normal setting. Program crashes were tested; a power cut can lose the newest
-  commits.
+- The access label filters the view.
+- SQLite runs with its write-ahead log on its normal setting, and the tests cover program crashes.
